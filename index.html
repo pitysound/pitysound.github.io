@@ -115,6 +115,8 @@
             border: 1px solid var(--border-color);
             border-radius: 12px;
             padding: 18px;
+            display: flex;
+            flex-direction: column;
             transition: transform 0.2s, box-shadow 0.2s;
         }
         .app-card:hover {
@@ -129,6 +131,7 @@
         }
         .app-platform {
             display: inline-block;
+            align-self: flex-start;
             font-size: 0.75rem;
             font-weight: 700;
             background: #e8e8ed;
@@ -141,6 +144,19 @@
             font-size: 0.88rem;
             color: var(--text-muted);
             line-height: 1.45;
+        }
+        .app-privacy-link {
+            margin-top: auto;
+            padding-top: 12px;
+        }
+        .app-privacy-link a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+        .app-privacy-link a:hover {
+            text-decoration: underline;
         }
         .legal-summary {
             background: #f9fbfd;
@@ -231,42 +247,49 @@
                 <span class="app-platform">Android / iOS</span>
                 <div class="app-title">🎙️ MyRoomSound</div>
                 <p>Diagnóstico acústico de salas en 15 segundos con 3 palmadas: mide eco (RT60), flutter echo, ruido de fondo, compara Antes vs. Después y descubre dónde colocar tu micrófono. Procesamiento 100% local en RAM.</p>
-                <p style="margin-top: 8px;"><a href="privacy-myroomsound.html" style="color: var(--primary); font-weight: 600; text-decoration: none; font-size: 0.85rem;">🔒 Política de Privacidad (ES / EN) &rarr;</a></p>
+                <p class="app-privacy-link"><a href="privacy-myroomsound.html">🔒 Política de Privacidad (ES / EN) &rarr;</a></p>
             </div>
             <div class="app-card" style="border-top: 3px solid #7c3aed;">
                 <span class="app-platform">Android / iOS</span>
                 <div class="app-title">🎧 CalmHz</div>
                 <p>Herramienta de bienestar auditivo y relajación sonora con calibrador de frecuencia, filtro Notch en tiempo real y paisajes sonoros procedurales 100% offline.</p>
+                <p class="app-privacy-link"><a href="privacy.html#calmhz">🔒 Política de Privacidad (ES / EN) &rarr;</a></p>
             </div>
             <div class="app-card" style="border-top: 3px solid var(--brand-orange);">
                 <span class="app-platform">Android / iOS</span>
                 <div class="app-title">⚡ VampTech: Silicon Survivor</div>
                 <p>Juego de acción roguelite 3D con combates isométricos a 60 FPS, 5 operadores desbloqueables, sistema de mejoras tácticas y ranking mundial global en Cloud Firestore.</p>
+                <p class="app-privacy-link"><a href="privacy.html#vamptech">🔒 Política de Privacidad (ES / EN) &rarr;</a></p>
             </div>
             <div class="app-card" style="border-top: 3px solid var(--primary);">
                 <span class="app-platform">Android / iOS</span>
                 <div class="app-title">🔊 Resonix: Speaker Cleaner</div>
                 <p>Herramienta acústica de expulsión de agua y limpieza de altavoces mediante ondas sonoras subsónicas y prueba espectral de volumen en tiempo real.</p>
+                <p class="app-privacy-link"><a href="privacy.html#audio-apps">🔒 Política de Privacidad (ES / EN) &rarr;</a></p>
             </div>
             <div class="app-card" style="border-top: 3px solid #b388ff;">
                 <span class="app-platform">iOS</span>
                 <div class="app-title">🎙️ Polygraph AI: Lie Analysis</div>
                 <p>Aplicación de entretenimiento con análisis vocal en tiempo real procesado de forma estrictamente local en el procesador del dispositivo.</p>
+                <p class="app-privacy-link"><a href="privacy.html#audio-apps">🔒 Política de Privacidad (ES / EN) &rarr;</a></p>
             </div>
             <div class="app-card" style="border-top: 3px solid var(--accent);">
                 <span class="app-platform">Android</span>
                 <div class="app-title">🧠 Polígrafo con IA: Estrés vocal</div>
                 <p>Detector de estrés vocal en tiempo real. Análisis acústico 100% en memoria volátil sin grabación de audio ni almacenamiento externo.</p>
+                <p class="app-privacy-link"><a href="privacy.html#audio-apps">🔒 Política de Privacidad (ES / EN) &rarr;</a></p>
             </div>
             <div class="app-card" style="border-top: 3px solid #ffab40;">
                 <span class="app-platform">Android</span>
                 <div class="app-title">🎚️ Volume Booster X Pro Equalizer</div>
                 <p>Potenciador de sonido y ecualizador multibanda con control preciso de frecuencias, virtualizador estéreo y presets de graves.</p>
+                <p class="app-privacy-link"><a href="privacy.html#audio-apps">🔒 Política de Privacidad (ES / EN) &rarr;</a></p>
             </div>
             <div class="app-card" style="border-top: 3px solid #ff1744;">
                 <span class="app-platform">Android</span>
                 <div class="app-title">📻 RADIONYX - RADIO FM EQUALIZER</div>
                 <p>Reproductor y sintonizador de streaming y radio de alta fidelidad con motor de ecualización en tiempo real y audio HD.</p>
+                <p class="app-privacy-link"><a href="privacy.html#audio-apps">🔒 Política de Privacidad (ES / EN) &rarr;</a></p>
             </div>
         </div>
     </section>
@@ -283,9 +306,9 @@
             <li><strong>Publicidad Transparente:</strong> Anuncios no invasivos suministrados por Google AdMob respetando tus preferencias de privacidad.</li>
         </ul>
         <div class="legal-buttons">
-            <a href="privacy.html" class="btn-outline">📄 Leer Política de Privacidad Completa</a>
+            <a href="privacy.html" class="btn-outline">📄 Política de Privacidad Completa (ES / EN)</a>
             <a href="privacy-myroomsound.html" class="btn-outline">🎙️ Privacidad MyRoomSound (ES / EN)</a>
-            <a href="terms.html" class="btn-outline">📜 Ver Términos y Condiciones de Uso</a>
+            <a href="terms.html" class="btn-outline">📜 Términos y Condiciones (ES / EN)</a>
         </div>
     </div>
 

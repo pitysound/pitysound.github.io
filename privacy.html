@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Política de Privacidad | techonotech</title>
+    <title>Política de Privacidad / Privacy Policy | techonotech</title>
     <style>
         :root {
             --primary: #0071e3;
@@ -37,7 +37,7 @@
             justify-content: space-between;
             align-items: center;
             padding-bottom: 20px;
-            margin-bottom: 30px;
+            margin-bottom: 24px;
             border-bottom: 1px solid var(--border-color);
             flex-wrap: wrap;
             gap: 15px;
@@ -61,6 +61,29 @@
         .nav-links a:hover, .nav-links a.active {
             color: var(--primary);
         }
+        .lang-switch {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .lang-btn {
+            border: 1.5px solid var(--border-color);
+            background: #fafafc;
+            color: var(--text-main);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .lang-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+        .lang-section { display: none; }
+        .lang-section.active { display: block; }
         h1 {
             font-size: 2.1rem;
             color: var(--text-main);
@@ -83,8 +106,9 @@
         h3 {
             font-size: 1.1rem;
             color: var(--text-main);
-            margin-top: 18px;
+            margin-top: 22px;
             margin-bottom: 8px;
+            scroll-margin-top: 20px;
         }
         p {
             margin-bottom: 14px;
@@ -164,107 +188,215 @@
         </div>
     </nav>
 
-    <header>
-        <h1>Política de Privacidad</h1>
-        <p class="last-updated"><strong>Última actualización:</strong> 26 de diciembre de 2026</p>
-    </header>
-
-    <div class="highlight-box">
-        <strong>Compromiso de Privacidad techonotech:</strong> Esta Política de Privacidad describe con total transparencia cómo se gestiona la información y qué permisos se requieren en las aplicaciones móviles y videojuegos desarrollados por <strong>techonotech</strong> (publicados en Google Play Store y Apple App Store). Diseñamos nuestros productos bajo los principios de <em>Privacidad desde el Diseño</em> y <em>Minimización de Datos</em>.
+    <div class="lang-switch" role="tablist" aria-label="Language selector">
+        <button id="btn-es" class="lang-btn active" type="button" onclick="setLang('es')">🇪🇸 Español</button>
+        <button id="btn-en" class="lang-btn" type="button" onclick="setLang('en')">🇬🇧 English</button>
     </div>
 
-    <h2>1. Responsable del Tratamiento y Contacto</h2>
-    <p>El responsable del desarrollo y publicación de las aplicaciones es <strong>techonotech</strong>.</p>
-    <p><strong>Correo electrónico de contacto y privacidad:</strong> <a href="mailto:techonotechpodcast@gmail.com">techonotechpodcast@gmail.com</a></p>
+    <!-- SPANISH VERSION -->
+    <article id="section-es" class="lang-section active" lang="es">
+        <header>
+            <h1>Política de Privacidad</h1>
+            <p class="last-updated"><strong>Última actualización:</strong> 26 de diciembre de 2026</p>
+        </header>
 
-    <h2>2. Aplicaciones Cubiertas por esta Política</h2>
-    <p>Esta política ampara a la totalidad del catálogo de aplicaciones móviles de techonotech, incluyendo:</p>
-    <div class="app-badge-list">
-        <span class="app-badge">🎙️ MyRoomSound (Android / iOS)</span>
-        <span class="app-badge">🎧 CalmHz (Android / iOS)</span>
-        <span class="app-badge">🎮 VampTech: Silicon Survivor (Android / iOS)</span>
-        <span class="app-badge">🎵 Pitch Flow: Vocal Tuner (Android / iOS)</span>
-        <span class="app-badge">🔊 Resonix: Speaker Cleaner (Android / iOS)</span>
-        <span class="app-badge">🎙️ Polygraph AI: Lie Analysis (iOS)</span>
-        <span class="app-badge">🧠 Polígrafo con IA: Estrés vocal (Android)</span>
-        <span class="app-badge">🎚️ Volume Booster X Pro Equalizer (Android)</span>
-        <span class="app-badge">📻 RADIONYX - RADIO FM EQUALIZER (Android)</span>
-    </div>
+        <div class="highlight-box">
+            <strong>Compromiso de Privacidad techonotech:</strong> Esta Política de Privacidad describe con total transparencia cómo se gestiona la información y qué permisos se requieren en las aplicaciones móviles y videojuegos desarrollados por <strong>techonotech</strong> (publicados en Google Play Store y Apple App Store). Diseñamos nuestros productos bajo los principios de <em>Privacidad desde el Diseño</em> y <em>Minimización de Datos</em>.
+        </div>
 
-    <h2>3. Tratamiento de Datos por Categoría de Aplicación</h2>
+        <h2>1. Responsable del Tratamiento y Contacto</h2>
+        <p>El responsable del desarrollo y publicación de las aplicaciones es <strong>techonotech</strong>.</p>
+        <p><strong>Correo electrónico de contacto y privacidad:</strong> <a href="mailto:techonotechpodcast@gmail.com">techonotechpodcast@gmail.com</a></p>
 
-    <h3>A. VampTech: Silicon Survivor (Videojuego 3D Action-Roguelite)</h3>
-    <p><strong>VampTech: Silicon Survivor</strong> está diseñado para ofrecer una experiencia arcade de acción con el máximo respeto por la privacidad del jugador:</p>
-    <ul>
-        <li><strong>Ejecución y Almacenamiento 100% Local:</strong> La partida, los personajes desbloqueados, el progreso de mejoras, las monedas Tech Bits acumuladas y las configuraciones de audio/vibración se guardan de forma exclusiva en el almacenamiento local del dispositivo del usuario (DataStore / SharedPreferences).</li>
-        <li><strong>Cero Acceso a Datos Sensibles:</strong> El juego <strong>NO</strong> solicita acceso a tu cámara, micrófono, agenda de contactos, galería fotográfica, llamadas, SMS ni localización GPS precisa.</li>
-        <li><strong>Ranking Mundial Global (Cloud Firestore):</strong>
-            <ul>
-                <li>Si el jugador decide voluntariamente enviar su récord al terminar una partida, únicamente se transmiten los datos estrictamente necesarios para la tabla de puntuación: un <em>Alias público</em> (apodo de fantasía elegido por el jugador, por ejemplo "CYBER_ACE"), el nivel alcanzado, la puntuación obtenida, las monedas Tech Bits y el sector final.</li>
-                <li><strong>No se vincula a correos electrónicos ni a identidades personales.</strong></li>
-                <li>El sistema incorpora un filtro automático de lenguaje inapropiado (<em>Profanity Filter</em>) y verificación criptográfica (firma FNV-1a de 64 bits) en el servidor de Google Cloud Firestore para prevenir trampas e inyecciones, garantizando una competición segura y respetuosa.</li>
-            </ul>
-        </li>
-    </ul>
+        <h2>2. Aplicaciones Cubiertas por esta Política</h2>
+        <p>Esta política ampara a la totalidad del catálogo de aplicaciones móviles de techonotech, incluyendo:</p>
+        <div class="app-badge-list">
+            <span class="app-badge">🎙️ MyRoomSound (Android / iOS)</span>
+            <span class="app-badge">🎧 CalmHz (Android / iOS)</span>
+            <span class="app-badge">🎮 VampTech: Silicon Survivor (Android / iOS)</span>
+            <span class="app-badge">🎵 Pitch Flow: Vocal Tuner (Android / iOS)</span>
+            <span class="app-badge">🔊 Resonix: Speaker Cleaner (Android / iOS)</span>
+            <span class="app-badge">🎙️ Polygraph AI: Lie Analysis (iOS)</span>
+            <span class="app-badge">🧠 Polígrafo con IA: Estrés vocal (Android)</span>
+            <span class="app-badge">🎚️ Volume Booster X Pro Equalizer (Android)</span>
+            <span class="app-badge">📻 RADIONYX - RADIO FM EQUALIZER (Android)</span>
+        </div>
 
-    <h3>B. Aplicaciones de Audio, Afinación y Diagnóstico (Pitch Flow, Resonix, Polygraph AI, Volume Booster, RADIONYX)</h3>
-    <p>Las aplicaciones <strong>Pitch Flow: Vocal Tuner</strong>, <strong>Resonix: Speaker Cleaner</strong> y <strong>Polygraph AI</strong> requieren el permiso de micrófono (<code>RECORD_AUDIO</code> en Android / <code>NSMicrophoneUsageDescription</code> en iOS) para su funcionamiento exclusivo en tiempo real:</p>
-    <ul>
-        <li><strong>Pitch Flow: Vocal Tuner:</strong> Utiliza la captura de micrófono exclusivamente para la detección local de la frecuencia fundamental (Hz), afinación y dibujado de partituras en tiempo real. Todo el análisis DSP se procesa íntegramente en la memoria RAM del dispositivo.</li>
-        <li><strong>Resonix: Speaker Cleaner:</strong> Utiliza el micrófono únicamente durante la prueba acústica de 3 segundos para medir la respuesta de volumen e intensidad mediante FFT.</li>
-        <li><strong>Garantía de Privacidad 100% Local:</strong> Ningún audio capturado se transmite, envía ni almacena en servidores externos o de terceros. Todo el procesamiento de audio es 100% Offline y privado.</li>
-        <li><strong>Archivos de Grabación Locales (Pitch Flow):</strong> Las grabaciones guardadas por el usuario (archivos WAV, AAC o MIDI) se almacenan de forma local en la memoria privada de la aplicación dentro de su propio dispositivo. El usuario mantiene el control total para reproducir, compartir o eliminar físicamente estos archivos en cualquier momento.</li>
-        <li><strong>Efectos de Audio y Ecualización:</strong> En <em>Volume Booster</em> y <em>RADIONYX</em>, se requiere acceso al motor de audio del sistema operativo para aplicar ecualización y procesamiento de señal localmente. No se recopilan datos personales de este proceso.</li>
-    </ul>
+        <h2>3. Tratamiento de Datos por Categoría de Aplicación</h2>
 
-    <h3>C. CalmHz (Bienestar Auditivo y Paisajes Sonoros Offline — Android / iOS)</h3>
-    <p><strong>CalmHz</strong> es una herramienta de bienestar sonoro y relajación auditiva diseñada bajo un enfoque 100% <em>Local-First</em>:</p>
-    <ul>
-        <li><strong>Almacenamiento 100% Local y Sin Cuentas:</strong> Todas las configuraciones del usuario —incluyendo frecuencias calibradas (Hz), mezclas personalizadas, ajustes del temporizador nocturno y el diario de progreso— se almacenan exclusivamente en la memoria privada del dispositivo (con copias de seguridad automáticas en la nube desactivadas en Android y almacenamiento local privado en iOS). No requiere registro ni cuenta de usuario, y ningún dato de bienestar sale del teléfono hacia servidores de techonotech.</li>
-        <li><strong>Cero Acceso a Micrófono ni Datos Sensibles:</strong> Todos los tonos de calibración, filtros Notch y paisajes sonoros se generan de forma procedural en tiempo real dentro del propio dispositivo. <strong>CalmHz NO solicita acceso al micrófono, cámara, ubicación GPS, contactos, llamadas ni galería de archivos.</strong></li>
-        <li><strong>Reproducción Nocturna y Notificaciones:</strong> Solicita únicamente los permisos estrictamente necesarios para mantener la reproducción de audio estable con la pantalla apagada (<code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>WAKE_LOCK</code> y <code>POST_NOTIFICATIONS</code> en Android / audio en segundo plano en iOS) y mostrar controles multimedia en la pantalla de bloqueo.</li>
-        <li><strong>Exportación Manual bajo Control del Usuario:</strong> Si el usuario decide exportar su configuración en formato JSON local, el archivo o texto permanece exclusivamente bajo su control directo en el dispositivo.</li>
-        <li><strong>Naturaleza No Médica:</strong> CalmHz es una aplicación de relajación y bienestar sonoro. No es un dispositivo médico ni recopila historiales médicos ni datos sanitarios en servidores remotos.</li>
-    </ul>
+        <h3 data-anchor="vamptech">A. VampTech: Silicon Survivor (Videojuego 3D Action-Roguelite)</h3>
+        <p><strong>VampTech: Silicon Survivor</strong> está diseñado para ofrecer una experiencia arcade de acción con el máximo respeto por la privacidad del jugador:</p>
+        <ul>
+            <li><strong>Ejecución y Almacenamiento 100% Local:</strong> La partida, los personajes desbloqueados, el progreso de mejoras, las monedas Tech Bits acumuladas y las configuraciones de audio/vibración se guardan de forma exclusiva en el almacenamiento local del dispositivo del usuario (DataStore / SharedPreferences).</li>
+            <li><strong>Cero Acceso a Datos Sensibles:</strong> El juego <strong>NO</strong> solicita acceso a tu cámara, micrófono, agenda de contactos, galería fotográfica, llamadas, SMS ni localización GPS precisa.</li>
+            <li><strong>Ranking Mundial Global (Cloud Firestore):</strong>
+                <ul>
+                    <li>Si el jugador decide voluntariamente enviar su récord al terminar una partida, únicamente se transmiten los datos estrictamente necesarios para la tabla de puntuación: un <em>Alias público</em> (apodo de fantasía elegido por el jugador, por ejemplo "CYBER_ACE"), el nivel alcanzado, la puntuación obtenida, las monedas Tech Bits y el sector final.</li>
+                    <li><strong>No se vincula a correos electrónicos ni a identidades personales.</strong></li>
+                    <li>El sistema incorpora un filtro automático de lenguaje inapropiado (<em>Profanity Filter</em>) y verificación criptográfica (firma FNV-1a de 64 bits) en el servidor de Google Cloud Firestore para prevenir trampas e inyecciones, garantizando una competición segura y respetuosa.</li>
+                </ul>
+            </li>
+        </ul>
 
-    <h3 id="myroomsound">D. MyRoomSound: Easy Echo Check (Diagnóstico Acústico de Salas — Android / iOS)</h3>
-    <p><strong>MyRoomSound</strong> (<code>com.techonotech.myroomsound</code>) evalúa la acústica de tu habitación en ~15 segundos mediante 3 segundos de silencio y 3 palmadas para medir eco (RT60), <em>flutter echo</em>, ruido de fondo y posición óptima del micrófono. Puedes consultar también la <a href="privacy-myroomsound.html">Política de Privacidad dedicada de MyRoomSound (Español / English)</a>.</p>
-    <ul>
-        <li><strong>Procesamiento DSP 100% en Memoria RAM (Cero Grabación):</strong> El permiso de micrófono (<code>RECORD_AUDIO</code> en Android / <code>NSMicrophoneUsageDescription</code> en iOS) se solicita únicamente al iniciar una medición. Los bloques de audio PCM se analizan localmente en RAM y se descartan al terminar o cancelar el test. <strong>MyRoomSound nunca graba conversaciones, nunca guarda archivos de audio y nunca envía sonido a la nube.</strong></li>
-        <li><strong>Historial Estrictamente Local y Sin Cuentas:</strong> Las mediciones guardadas (puntuación 0–100, RT60, nivel de ruido y nombre de sala elegido por ti) se guardan solo en tu dispositivo (con copia en la nube desactivada en Android y almacenamiento local en iOS) y puedes borrarlas en cualquier momento desde la app.</li>
-        <li><strong>Tarjeta Compartible Opcional (Antes vs. Después):</strong> Si decides compartir una comparativa, la imagen PNG se genera localmente con métricas numéricas y se entrega al menú nativo del sistema bajo tu control directo.</li>
-        <li><strong>Publicidad Transparente y Pago Único Pro:</strong> La versión gratuita muestra un anuncio discreto gestionado por Google AdMob con consentimiento RGPD (UMP). El desbloqueo permanente Pro (<code>myroomsound_pro_lifetime</code>) se realiza mediante Google Play Billing o Apple In-App Purchase sin suscripciones ni acceso a datos bancarios.</li>
-    </ul>
+        <h3 data-anchor="audio-apps">B. Aplicaciones de Audio, Afinación y Diagnóstico (Pitch Flow, Resonix, Polygraph AI, Volume Booster, RADIONYX)</h3>
+        <p>Las aplicaciones <strong>Pitch Flow: Vocal Tuner</strong>, <strong>Resonix: Speaker Cleaner</strong> y <strong>Polygraph AI</strong> requieren el permiso de micrófono (<code>RECORD_AUDIO</code> en Android / <code>NSMicrophoneUsageDescription</code> en iOS) para su funcionamiento exclusivo en tiempo real:</p>
+        <ul>
+            <li><strong>Pitch Flow: Vocal Tuner:</strong> Utiliza la captura de micrófono exclusivamente para la detección local de la frecuencia fundamental (Hz), afinación y dibujado de partituras en tiempo real. Todo el análisis DSP se procesa íntegramente en la memoria RAM del dispositivo.</li>
+            <li><strong>Resonix: Speaker Cleaner:</strong> Utiliza el micrófono únicamente durante la prueba acústica de 3 segundos para medir la respuesta de volumen e intensidad mediante FFT.</li>
+            <li><strong>Garantía de Privacidad 100% Local:</strong> Ningún audio capturado se transmite, envía ni almacena en servidores externos o de terceros. Todo el procesamiento de audio es 100% Offline y privado.</li>
+            <li><strong>Archivos de Grabación Locales (Pitch Flow):</strong> Las grabaciones guardadas por el usuario (archivos WAV, AAC o MIDI) se almacenan de forma local en la memoria privada de la aplicación dentro de su propio dispositivo. El usuario mantiene el control total para reproducir, compartir o eliminar físicamente estos archivos en cualquier momento.</li>
+            <li><strong>Efectos de Audio y Ecualización:</strong> En <em>Volume Booster</em> y <em>RADIONYX</em>, se requiere acceso al motor de audio del sistema operativo para aplicar ecualización y procesamiento de señal localmente. No se recopilan datos personales de este proceso.</li>
+        </ul>
 
-    <h2>4. Servicios de Terceros, Publicidad y Consentimiento UMP</h2>
-    <p>Nuestras aplicaciones integran servicios de confianza con estándares globales de seguridad y privacidad:</p>
-    <ul>
-        <li><strong>Google AdMob (Publicidad):</strong> En las versiones gratuitas, mostramos anuncios no intrusivos o vídeos bonificados opcionales mediante Google AdMob. Google AdMob puede recopilar y utilizar identificadores anónimos del dispositivo (como el ID de publicidad de Google o IDFA en iOS) para la entrega y personalización de anuncios de acuerdo con su propia <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Política de Privacidad y Términos de Anuncios de Google</a>. El usuario puede restablecer o deshabilitar estos identificadores desde los ajustes de privacidad de su sistema operativo.</li>
-        <li><strong>Plataforma de Consentimiento UMP (RGPD / Unión Europea):</strong> Para usuarios en la Unión Europea y el Reino Unido, nuestras aplicaciones integran la plataforma de consentimiento <strong>Google User Messaging Platform (UMP)</strong> para permitirle aceptar, rechazar o gestionar libremente sus preferencias de privacidad publicitaria en estricto cumplimiento del RGPD.</li>
-        <li><strong>Google Play In-App Billing y Apple In-App Purchase (Compras y Suscripciones Seguras):</strong> Las compras de la Edición Pro, desbloqueos permanentes o suscripciones anuales se realizan íntegramente a través de las pasarelas seguras y cifradas de Google y Apple. techonotech no tiene acceso en ningún momento a información financiera, números de tarjeta de crédito o cuentas bancarias.</li>
-        <li><strong>Google Cloud Firestore (Servidores de Google):</strong> Utilizado de forma exclusiva en <em>VampTech</em> para alojar la tabla pública de récords mundiales con reglas de seguridad estrictas que impiden la lectura o modificación de datos no autorizados.</li>
-    </ul>
+        <h3 data-anchor="calmhz">C. CalmHz (Bienestar Auditivo y Paisajes Sonoros Offline — Android / iOS)</h3>
+        <p><strong>CalmHz</strong> es una herramienta de bienestar sonoro y relajación auditiva diseñada bajo un enfoque 100% <em>Local-First</em>:</p>
+        <ul>
+            <li><strong>Almacenamiento 100% Local y Sin Cuentas:</strong> Todas las configuraciones del usuario —incluyendo frecuencias calibradas (Hz), mezclas personalizadas, ajustes del temporizador nocturno y el diario de progreso— se almacenan exclusivamente en la memoria privada del dispositivo (con copias de seguridad automáticas en la nube desactivadas en Android y almacenamiento local privado en iOS). No requiere registro ni cuenta de usuario, y ningún dato de bienestar sale del teléfono hacia servidores de techonotech.</li>
+            <li><strong>Cero Acceso a Micrófono ni Datos Sensibles:</strong> Todos los tonos de calibración, filtros Notch y paisajes sonoros se generan de forma procedural en tiempo real dentro del propio dispositivo. <strong>CalmHz NO solicita acceso al micrófono, cámara, ubicación GPS, contactos, llamadas ni galería de archivos.</strong></li>
+            <li><strong>Reproducción Nocturna y Notificaciones:</strong> Solicita únicamente los permisos estrictamente necesarios para mantener la reproducción de audio estable con la pantalla apagada (<code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>WAKE_LOCK</code> y <code>POST_NOTIFICATIONS</code> en Android / audio en segundo plano en iOS) y mostrar controles multimedia en la pantalla de bloqueo.</li>
+            <li><strong>Exportación Manual bajo Control del Usuario:</strong> Si el usuario decide exportar su configuración en formato JSON local, el archivo o texto permanece exclusivamente bajo su control directo en el dispositivo.</li>
+            <li><strong>Naturaleza No Médica:</strong> CalmHz es una aplicación de relajación y bienestar sonoro. No es un dispositivo médico ni recopila historiales médicos ni datos sanitarios en servidores remotos.</li>
+        </ul>
 
-    <h2>5. Privacidad de Menores (COPPA y RGPD)</h2>
-    <p>Nuestras aplicaciones están destinadas a una audiencia general y cumplen estrictamente con la normativa estadounidense <em>COPPA</em> (Children's Online Privacy Protection Act) y el <em>RGPD</em> de la Unión Europea. No solicitamos ni recopilamos a sabiendas información personal identificable de menores de 13 años (o de la edad mínima establecida en la jurisdicción local). Si un padre o tutor tiene conocimiento de que su hijo ha proporcionado algún dato sin su consentimiento, puede contactarnos para su inmediata supresión.</p>
+        <h3 data-anchor="myroomsound">D. MyRoomSound: Easy Echo Check (Diagnóstico Acústico de Salas — Android / iOS)</h3>
+        <p><strong>MyRoomSound</strong> (<code>com.techonotech.myroomsound</code>) evalúa la acústica de tu habitación en ~15 segundos mediante 3 segundos de silencio y 3 palmadas para medir eco (RT60), <em>flutter echo</em>, ruido de fondo y posición óptima del micrófono. Puedes consultar también la <a href="privacy-myroomsound.html">Política de Privacidad dedicada de MyRoomSound (Español / English)</a>.</p>
+        <ul>
+            <li><strong>Procesamiento DSP 100% en Memoria RAM (Cero Grabación):</strong> El permiso de micrófono (<code>RECORD_AUDIO</code> en Android / <code>NSMicrophoneUsageDescription</code> en iOS) se solicita únicamente al iniciar una medición. Los bloques de audio PCM se analizan localmente en RAM y se descartan al terminar o cancelar el test. <strong>MyRoomSound nunca graba conversaciones, nunca guarda archivos de audio y nunca envía sonido a la nube.</strong></li>
+            <li><strong>Historial Estrictamente Local y Sin Cuentas:</strong> Las mediciones guardadas (puntuación 0–100, RT60, nivel de ruido y nombre de sala elegido por ti) se guardan solo en tu dispositivo (con copia en la nube desactivada en Android y almacenamiento local en iOS) y puedes borrarlas en cualquier momento desde la app.</li>
+            <li><strong>Tarjeta Compartible Opcional (Antes vs. Después):</strong> Si decides compartir una comparativa, la imagen PNG se genera localmente con métricas numéricas y se entrega al menú nativo del sistema bajo tu control directo.</li>
+            <li><strong>Publicidad Transparente y Pago Único Pro:</strong> La versión gratuita muestra un anuncio discreto gestionado por Google AdMob con consentimiento RGPD (UMP). El desbloqueo permanente Pro (<code>myroomsound_pro_lifetime</code>) se realiza mediante Google Play Billing o Apple In-App Purchase sin suscripciones ni acceso a datos bancarios.</li>
+        </ul>
 
-    <h2>6. Seguridad y Cifrado de Datos</h2>
-    <p>Adoptamos medidas de seguridad técnicas y organizativas adecuadas para proteger cualquier información frente al acceso no autorizado, la alteración o la destrucción. Cualquier comunicación con servicios en la nube (como las consultas al ranking mundial) se realiza mediante protocolos de transporte seguro cifrado con TLS/HTTPS.</p>
+        <h2>4. Servicios de Terceros, Publicidad y Consentimiento UMP</h2>
+        <p>Nuestras aplicaciones integran servicios de confianza con estándares globales de seguridad y privacidad:</p>
+        <ul>
+            <li><strong>Google AdMob (Publicidad):</strong> En las versiones gratuitas, mostramos anuncios no intrusivos o vídeos bonificados opcionales mediante Google AdMob. Google AdMob puede recopilar y utilizar identificadores anónimos del dispositivo (como el ID de publicidad de Google o IDFA en iOS) para la entrega y personalización de anuncios de acuerdo con su propia <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Política de Privacidad y Términos de Anuncios de Google</a>. El usuario puede restablecer o deshabilitar estos identificadores desde los ajustes de privacidad de su sistema operativo.</li>
+            <li><strong>Plataforma de Consentimiento UMP (RGPD / Unión Europea):</strong> Para usuarios en la Unión Europea y el Reino Unido, nuestras aplicaciones integran la plataforma de consentimiento <strong>Google User Messaging Platform (UMP)</strong> para permitirle aceptar, rechazar o gestionar libremente sus preferencias de privacidad publicitaria en estricto cumplimiento del RGPD.</li>
+            <li><strong>Google Play In-App Billing y Apple In-App Purchase (Compras y Suscripciones Seguras):</strong> Las compras de la Edición Pro, desbloqueos permanentes o suscripciones anuales se realizan íntegramente a través de las pasarelas seguras y cifradas de Google y Apple. techonotech no tiene acceso en ningún momento a información financiera, números de tarjeta de crédito o cuentas bancarias.</li>
+            <li><strong>Google Cloud Firestore (Servidores de Google):</strong> Utilizado de forma exclusiva en <em>VampTech</em> para alojar la tabla pública de récords mundiales con reglas de seguridad estrictas que impiden la lectura o modificación de datos no autorizados.</li>
+        </ul>
 
-    <h2>7. Derechos del Usuario y Derecho de Supresión</h2>
-    <p>De acuerdo con la legislación de protección de datos (RGPD, CCPA y normativas afines), los usuarios tienen derecho a:</p>
-    <ul>
-        <li>Consultar qué información técnica o registros asociados a su alias existen en nuestras bases de datos.</li>
-        <li>Solicitar la rectificación o eliminación definitiva de cualquier puntuación o alias registrado en el Ranking Mundial.</li>
-        <li>Para ejercer cualquiera de estos derechos, basta con enviar un correo electrónico a <strong>techonotechpodcast@gmail.com</strong> indicando el alias utilizado, y procederemos a su eliminación en un plazo inferior a 48 horas laborables.</li>
-    </ul>
+        <h2>5. Privacidad de Menores (COPPA y RGPD)</h2>
+        <p>Nuestras aplicaciones están destinadas a una audiencia general y cumplen estrictamente con la normativa estadounidense <em>COPPA</em> (Children's Online Privacy Protection Act) y el <em>RGPD</em> de la Unión Europea. No solicitamos ni recopilamos a sabiendas información personal identificable de menores de 13 años (o de la edad mínima establecida en la jurisdicción local). Si un padre o tutor tiene conocimiento de que su hijo ha proporcionado algún dato sin su consentimiento, puede contactarnos para su inmediata supresión.</p>
 
-    <h2>8. Cambios en la Política de Privacidad</h2>
-    <p>Podemos actualizar esta política periódicamente para reflejar nuevas funcionalidades o exigencias legales. Cualquier cambio sustancial será notificado actualizando la fecha de revisión en la parte superior de esta página. Te recomendamos consultar este documento con regularidad.</p>
+        <h2>6. Seguridad y Cifrado de Datos</h2>
+        <p>Adoptamos medidas de seguridad técnicas y organizativas adecuadas para proteger cualquier información frente al acceso no autorizado, la alteración o la destrucción. Cualquier comunicación con servicios en la nube (como las consultas al ranking mundial) se realiza mediante protocolos de transporte seguro cifrado con TLS/HTTPS.</p>
 
-    <h2>9. Contacto</h2>
-    <p>Para resolver cualquier duda sobre esta política o el tratamiento de datos de techonotech:</p>
-    <p><strong>Correo electrónico:</strong> <a href="mailto:techonotechpodcast@gmail.com">techonotechpodcast@gmail.com</a></p>
+        <h2>7. Derechos del Usuario y Derecho de Supresión</h2>
+        <p>De acuerdo con la legislación de protección de datos (RGPD, CCPA y normativas afines), los usuarios tienen derecho a:</p>
+        <ul>
+            <li>Consultar qué información técnica o registros asociados a su alias existen en nuestras bases de datos.</li>
+            <li>Solicitar la rectificación o eliminación definitiva de cualquier puntuación o alias registrado en el Ranking Mundial.</li>
+            <li>Para ejercer cualquiera de estos derechos, basta con enviar un correo electrónico a <strong>techonotechpodcast@gmail.com</strong> indicando el alias utilizado, y procederemos a su eliminación en un plazo inferior a 48 horas laborables.</li>
+        </ul>
+
+        <h2>8. Cambios en la Política de Privacidad</h2>
+        <p>Podemos actualizar esta política periódicamente para reflejar nuevas funcionalidades o exigencias legales. Cualquier cambio sustancial será notificado actualizando la fecha de revisión en la parte superior de esta página. Te recomendamos consultar este documento con regularidad.</p>
+
+        <h2>9. Contacto</h2>
+        <p>Para resolver cualquier duda sobre esta política o el tratamiento de datos de techonotech:</p>
+        <p><strong>Correo electrónico:</strong> <a href="mailto:techonotechpodcast@gmail.com">techonotechpodcast@gmail.com</a></p>
+    </article>
+
+    <!-- ENGLISH VERSION -->
+    <article id="section-en" class="lang-section" lang="en">
+        <header>
+            <h1>Privacy Policy</h1>
+            <p class="last-updated"><strong>Last updated:</strong> December 26, 2026</p>
+        </header>
+
+        <div class="highlight-box">
+            <strong>techonotech Privacy Commitment:</strong> This Privacy Policy transparently explains how information and permissions are handled across all mobile apps and games developed by <strong>techonotech</strong> (published on Google Play Store and Apple App Store). We build our products following <em>Privacy by Design</em> and <em>Data Minimization</em> principles.
+        </div>
+
+        <h2>1. Data Controller &amp; Contact</h2>
+        <p>The developer and publisher responsible for these applications is <strong>techonotech</strong>.</p>
+        <p><strong>Privacy &amp; Support Email:</strong> <a href="mailto:techonotechpodcast@gmail.com">techonotechpodcast@gmail.com</a></p>
+
+        <h2>2. Applications Covered by This Policy</h2>
+        <p>This policy covers the entire techonotech mobile app catalog, including:</p>
+        <div class="app-badge-list">
+            <span class="app-badge">🎙️ MyRoomSound (Android / iOS)</span>
+            <span class="app-badge">🎧 CalmHz (Android / iOS)</span>
+            <span class="app-badge">🎮 VampTech: Silicon Survivor (Android / iOS)</span>
+            <span class="app-badge">🎵 Pitch Flow: Vocal Tuner (Android / iOS)</span>
+            <span class="app-badge">🔊 Resonix: Speaker Cleaner (Android / iOS)</span>
+            <span class="app-badge">🎙️ Polygraph AI: Lie Analysis (iOS)</span>
+            <span class="app-badge">🧠 Polígrafo con IA: Estrés vocal (Android)</span>
+            <span class="app-badge">🎚️ Volume Booster X Pro Equalizer (Android)</span>
+            <span class="app-badge">📻 RADIONYX - RADIO FM EQUALIZER (Android)</span>
+        </div>
+
+        <h2>3. Data Handling by Application Category</h2>
+
+        <h3 data-anchor="vamptech">A. VampTech: Silicon Survivor (3D Action-Roguelite Game)</h3>
+        <p><strong>VampTech: Silicon Survivor</strong> is designed to deliver fast arcade action while respecting player privacy:</p>
+        <ul>
+            <li><strong>100% Local Execution &amp; Storage:</strong> Save progress, unlocked operators, upgrades, Tech Bits currency, and audio/haptic preferences are stored exclusively on your device (DataStore / SharedPreferences).</li>
+            <li><strong>Zero Sensitive Permissions:</strong> The game <strong>NEVER</strong> requests access to your camera, microphone, contacts, photo gallery, phone calls, SMS, or precise GPS location.</li>
+            <li><strong>Optional Global Leaderboard (Cloud Firestore):</strong>
+                <ul>
+                    <li>If you voluntarily submit a high score after a run, only the minimal leaderboard fields are transmitted: a public <em>alias</em> (chosen nickname such as "CYBER_ACE"), reached level, score, Tech Bits, and final sector.</li>
+                    <li><strong>No email addresses or personal identities are linked.</strong></li>
+                    <li>Automatic profanity filtering and cryptographic integrity verification (64-bit FNV-1a signature) run on Google Cloud Firestore to prevent cheating and keep rankings fair.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3 data-anchor="audio-apps">B. Audio, Tuning &amp; Diagnostic Utilities (Pitch Flow, Resonix, Polygraph AI, Volume Booster, RADIONYX)</h3>
+        <p><strong>Pitch Flow: Vocal Tuner</strong>, <strong>Resonix: Speaker Cleaner</strong>, and <strong>Polygraph AI</strong> request microphone permission (<code>RECORD_AUDIO</code> on Android / <code>NSMicrophoneUsageDescription</code> on iOS) strictly for real-time on-device analysis:</p>
+        <ul>
+            <li><strong>Pitch Flow: Vocal Tuner:</strong> Uses microphone input solely for local fundamental frequency (Hz) detection, pitch tuning, and real-time score rendering. All DSP analysis runs strictly in device RAM.</li>
+            <li><strong>Resonix: Speaker Cleaner:</strong> Uses the microphone only during the 3-second acoustic check to measure speaker loudness response via FFT.</li>
+            <li><strong>100% Local Privacy Guarantee:</strong> Captured audio is never transmitted, uploaded, or stored on external servers. All audio processing is strictly offline and private.</li>
+            <li><strong>Local User Recordings (Pitch Flow):</strong> Recordings saved by the user (WAV, AAC, or MIDI) stay strictly inside the app's private storage on the user's device, with full user control to play, share, or delete them anytime.</li>
+            <li><strong>Audio Effects &amp; Equalization:</strong> <em>Volume Booster</em> and <em>RADIONYX</em> access the OS audio session locally to apply multiband EQ and signal processing without collecting personal data.</li>
+        </ul>
+
+        <h3 data-anchor="calmhz">C. CalmHz (Offline Auditory Wellness &amp; Soundscapes — Android / iOS)</h3>
+        <p><strong>CalmHz</strong> is a sound wellness and auditory relaxation tool built with a 100% <em>Local-First</em> architecture:</p>
+        <ul>
+            <li><strong>100% Local Storage &amp; No Accounts:</strong> Calibrated frequencies (Hz), custom mixes, sleep timer settings, and your wellness journal are stored exclusively on your device (cloud backup disabled on Android; private local storage on iOS). No account is required and no wellness data leaves your phone.</li>
+            <li><strong>Zero Microphone or Sensitive Permissions:</strong> Calibration tones, Notch filters, and procedural soundscapes are synthesized locally on-device. <strong>CalmHz NEVER requests microphone, camera, GPS location, contacts, calls, or photo library access.</strong></li>
+            <li><strong>Overnight Playback &amp; Notifications:</strong> Requests only the permissions strictly needed for stable background audio playback with the screen off (<code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>WAKE_LOCK</code>, and <code>POST_NOTIFICATIONS</code> on Android; background audio on iOS) and lock-screen media controls.</li>
+            <li><strong>User-Controlled Export:</strong> Any manual local JSON backup remains strictly under your direct control.</li>
+            <li><strong>Non-Medical Nature:</strong> CalmHz is a relaxation and sound-wellness utility, not a medical device, and does not collect health records on remote servers.</li>
+        </ul>
+
+        <h3 data-anchor="myroomsound">D. MyRoomSound: Easy Echo Check (Acoustic Room Diagnostics — Android / iOS)</h3>
+        <p><strong>MyRoomSound</strong> (<code>com.techonotech.myroomsound</code>) evaluates room acoustics in ~15 seconds using 3 seconds of silence and 3 claps to measure echo (RT60), flutter echo, background noise, and optimal microphone placement. See also the <a href="privacy-myroomsound.html?lang=en">dedicated MyRoomSound Privacy Policy (English / Español)</a>.</p>
+        <ul>
+            <li><strong>100% In-RAM DSP Processing (Zero Recording):</strong> Microphone access (<code>RECORD_AUDIO</code> on Android / <code>NSMicrophoneUsageDescription</code> on iOS) is requested strictly when you start a test. Raw PCM audio frames are analyzed locally in volatile RAM and discarded immediately upon completion or cancellation. <strong>MyRoomSound never records conversations, never writes audio files to storage, and never uploads sound to the cloud.</strong></li>
+            <li><strong>Local-Only History &amp; No Accounts:</strong> Saved measurements (0–100 score, RT60, noise floor, and custom room labels) stay strictly on your device (cloud backup disabled on Android; local storage on iOS) and can be deleted anytime inside the app.</li>
+            <li><strong>Optional Before vs. After Share Card:</strong> When you tap Share, a temporary PNG summary card with numerical scores is generated locally and passed to your OS native share sheet.</li>
+            <li><strong>Transparent Ads &amp; One-Time Pro Unlock:</strong> The free version shows a non-intrusive ad served by Google AdMob with GDPR consent (UMP). The permanent Pro unlock (<code>myroomsound_pro_lifetime</code>) is processed via Google Play Billing or Apple In-App Purchase with no subscriptions and zero access to payment details.</li>
+        </ul>
+
+        <h2>4. Third-Party Services, Advertising &amp; UMP Consent</h2>
+        <p>Our apps integrate trusted industry-standard services:</p>
+        <ul>
+            <li><strong>Google AdMob (Advertising):</strong> Free versions display non-intrusive ads or optional rewarded videos via Google AdMob, which may collect anonymous device advertising identifiers and diagnostic data under <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google's Advertising Privacy &amp; Terms</a>. You can reset or limit ad identifiers anytime in your device settings.</li>
+            <li><strong>Google UMP Consent (GDPR / EEA &amp; UK):</strong> For users in the European Economic Area and the UK, our apps integrate <strong>Google User Messaging Platform (UMP)</strong> so you can accept, decline, or manage advertising consent preferences in compliance with GDPR.</li>
+            <li><strong>Google Play Billing &amp; Apple In-App Purchase:</strong> All Pro unlocks and optional subscriptions are processed securely by Google and Apple. techonotech never receives or accesses banking or payment card details.</li>
+            <li><strong>Google Cloud Firestore:</strong> Used exclusively in <em>VampTech</em> to host the public global leaderboard under strict security rules.</li>
+        </ul>
+
+        <h2>5. Children's Privacy (COPPA &amp; GDPR)</h2>
+        <p>Our apps are designed for a general audience and strictly comply with COPPA and GDPR. We do not knowingly collect personal information from children under 13 (or the applicable minimum age in your jurisdiction). Parents or guardians may contact us anytime for immediate removal of any inadvertently submitted leaderboard alias.</p>
+
+        <h2>6. Security &amp; Encryption</h2>
+        <p>We apply appropriate technical and organizational safeguards. Any cloud communication (such as optional leaderboard submissions) uses encrypted TLS/HTTPS transport.</p>
+
+        <h2>7. User Rights &amp; Data Deletion</h2>
+        <p>Under GDPR, CCPA, and equivalent regulations, you have the right to inspect or request deletion of any leaderboard alias or data associated with you. Simply email <strong>techonotechpodcast@gmail.com</strong> with the alias used and we will remove it within 48 business hours. Local-only app data can be erased anytime inside the app or by uninstalling it.</p>
+
+        <h2>8. Policy Updates</h2>
+        <p>We may update this policy from time to time to reflect new features or legal requirements. Any material updates will be indicated by revising the "Last updated" date at the top of this page.</p>
+
+        <h2>9. Contact</h2>
+        <p>For any questions regarding this policy or how techonotech handles data:</p>
+        <p><strong>Email:</strong> <a href="mailto:techonotechpodcast@gmail.com">techonotechpodcast@gmail.com</a></p>
+    </article>
 
     <footer class="footer">
         <p>&copy; 2026 techonotech. Todos los derechos reservados.</p>
@@ -276,6 +408,54 @@
         </p>
     </footer>
 </div>
+
+<script>
+    function scrollToCurrentAnchor() {
+        var hash = window.location.hash ? window.location.hash.substring(1) : '';
+        if (!hash) return;
+        var activeSection = document.querySelector('.lang-section.active');
+        if (!activeSection) return;
+        var target = activeSection.querySelector('[data-anchor="' + hash + '"]');
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    function setLang(lang) {
+        var esSec = document.getElementById('section-es');
+        var enSec = document.getElementById('section-en');
+        var btnEs = document.getElementById('btn-es');
+        var btnEn = document.getElementById('btn-en');
+        if (lang === 'en') {
+            esSec.classList.remove('active');
+            enSec.classList.add('active');
+            btnEs.classList.remove('active');
+            btnEn.classList.add('active');
+            document.documentElement.lang = 'en';
+        } else {
+            enSec.classList.remove('active');
+            esSec.classList.add('active');
+            btnEn.classList.remove('active');
+            btnEs.classList.add('active');
+            document.documentElement.lang = 'es';
+        }
+    }
+
+    (function () {
+        var params = new URLSearchParams(window.location.search);
+        var qLang = params.get('lang');
+        if (qLang === 'en' || qLang === 'es') {
+            setLang(qLang);
+        } else {
+            var browserLang = (navigator.language || navigator.userLanguage || 'es').toLowerCase();
+            if (!browserLang.startsWith('es')) {
+                setLang('en');
+            }
+        }
+        setTimeout(scrollToCurrentAnchor, 60);
+    })();
+    window.addEventListener('hashchange', scrollToCurrentAnchor);
+</script>
 
 </body>
 </html>

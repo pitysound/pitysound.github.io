@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Términos y Condiciones Legales - techonotech</title>
+    <title>Términos y Condiciones Legales / Terms of Service | techonotech</title>
     <style>
         :root {
             --primary: #0071e3;
@@ -36,7 +36,7 @@
             justify-content: space-between;
             align-items: center;
             padding-bottom: 20px;
-            margin-bottom: 30px;
+            margin-bottom: 24px;
             border-bottom: 1px solid var(--border-color);
             flex-wrap: wrap;
             gap: 15px;
@@ -60,6 +60,29 @@
         .nav-links a:hover, .nav-links a.active {
             color: var(--primary);
         }
+        .lang-switch {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .lang-btn {
+            border: 1.5px solid var(--border-color);
+            background: #fafafc;
+            color: var(--text-main);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .lang-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+        .lang-section { display: none; }
+        .lang-section.active { display: block; }
         h1 {
             font-size: 2.1rem;
             color: var(--text-main);
@@ -157,82 +180,159 @@
         </div>
     </nav>
 
-    <header>
-        <h1>Términos y Condiciones de Uso</h1>
-        <p class="last-updated"><strong>Última actualización:</strong> 26 de diciembre de 2026</p>
-    </header>
-
-    <div class="highlight-box">
-        <strong>Aviso Legal Importante:</strong> Al descargar, instalar o utilizar cualquiera de las aplicaciones desarrolladas por <strong>techonotech</strong> (en adelante, "las Aplicaciones"), aceptas expresamente quedar vinculado por los presentes Términos y Condiciones. Si no estás de acuerdo con alguna de las cláusulas aquí recogidas, debes abstenerte de utilizar las Aplicaciones.
+    <div class="lang-switch" role="tablist" aria-label="Language selector">
+        <button id="btn-es" class="lang-btn active" type="button" onclick="setLang('es')">🇪🇸 Español</button>
+        <button id="btn-en" class="lang-btn" type="button" onclick="setLang('en')">🇬🇧 English</button>
     </div>
 
-    <h2>1. Aplicaciones Cubiertas y Ámbito</h2>
-    <p>Los presentes Términos y Condiciones regulan el acceso y uso de las aplicaciones móviles y videojuegos distribuidos a través de Google Play Store y Apple App Store por <strong>techonotech</strong>, incluyendo sin limitación:</p>
-    <div class="app-badge-list">
-        <span class="app-badge">🎙️ MyRoomSound (Android / iOS)</span>
-        <span class="app-badge">🎧 CalmHz (Android / iOS)</span>
-        <span class="app-badge">🎮 VampTech: Silicon Survivor</span>
-        <span class="app-badge">🔊 Resonix: Speaker Cleaner</span>
-        <span class="app-badge">🎙️ Polygraph AI: Lie Analysis</span>
-        <span class="app-badge">🧠 Polígrafo con IA: Estrés vocal</span>
-        <span class="app-badge">🎚️ Volume Booster X Pro Equalizer</span>
-        <span class="app-badge">📻 RADIONYX - RADIO FM EQUALIZER</span>
-    </div>
+    <!-- SPANISH VERSION -->
+    <article id="section-es" class="lang-section active" lang="es">
+        <header>
+            <h1>Términos y Condiciones de Uso</h1>
+            <p class="last-updated"><strong>Última actualización:</strong> 26 de diciembre de 2026</p>
+        </header>
 
-    <h2>2. Licencia de Uso</h2>
-    <p>techonotech te concede una licencia revocable, no exclusiva, intransferible y limitada para descargar, instalar y utilizar las Aplicaciones únicamente para tu uso personal, privado y no comercial, de estricto acuerdo con los términos de este acuerdo y con las políticas de uso de Google Play y Apple App Store.</p>
-    <p>Queda expresamente prohibido:</p>
-    <ul>
-        <li>Descompilar, aplicar ingeniería inversa, desensamblar o intentar derivar el código fuente de las Aplicaciones.</li>
-        <li>Modificar, traducir, adaptar o crear obras derivadas basadas en el software o sus recursos artísticos.</li>
-        <li>Distribuir, vender, sublicenciar, alquilar o transferir copias de las Aplicaciones a terceros fuera de las tiendas oficiales autorizadas.</li>
-        <li>Burlar o vulnerar cualquier medida técnica de protección de derechos o de seguridad implementada en las Aplicaciones.</li>
-    </ul>
+        <div class="highlight-box">
+            <strong>Aviso Legal Importante:</strong> Al descargar, instalar o utilizar cualquiera de las aplicaciones desarrolladas por <strong>techonotech</strong> (en adelante, "las Aplicaciones"), aceptas expresamente quedar vinculado por los presentes Términos y Condiciones. Si no estás de acuerdo con alguna de las cláusulas aquí recogidas, debes abstenerte de utilizar las Aplicaciones.
+        </div>
 
-    <h2>3. Compras Dentro de la Aplicación (In-App Purchases), Suscripciones y Ediciones Pro</h2>
-    <p>Nuestras aplicaciones pueden ofrecer compras digitales integradas o suscripciones opcionales (tales como la <em>Edición Pro</em>, suscripción anual sin anuncios, desbloqueo permanente de personajes o mejoras):</p>
-    <ul>
-        <li><strong>Pasarelas Oficiales de Pago:</strong> Todas las transacciones económicas se gestionan de forma exclusiva y cifrada a través de las plataformas <strong>Google Play Billing</strong> (para Android) y <strong>Apple In-App Purchase</strong> (para iOS). techonotech no recopila, no procesa ni almacena datos bancarios ni números de tarjetas de crédito.</li>
-        <li><strong>Suscripciones con Renovación Automática:</strong> En las aplicaciones que ofrecen planes de suscripción (como <em>CalmHz Pro Mensual o Anual</em>), la suscripción se renueva automáticamente al finalizar cada periodo facturado salvo que el usuario la cancele al menos 24 horas antes de la fecha de renovación desde los ajustes de suscripciones de su cuenta de Google Play o Apple ID.</li>
-        <li><strong>Restauración de Compras:</strong> Si reinstalas la aplicación o cambias de dispositivo dentro del mismo ecosistema operativo (misma cuenta de Google o Apple ID), puedes restaurar tus compras o suscripciones activas sin coste adicional.</li>
-        <li><strong>Precios e Impuestos:</strong> Los precios se muestran en la moneda local del usuario directamente desde Google Play o Apple App Store e incluyen los impuestos aplicables en cada región.</li>
-        <li><strong>Política de Reembolsos:</strong> Los reembolsos están sujetos a los términos y condiciones de la tienda oficial correspondiente (políticas de reembolso de Google Play y Apple App Store). No se otorgarán reembolsos directos por transacciones completadas satisfactoriamente salvo lo estipulado por ley o por las directrices de dichas plataformas.</li>
-    </ul>
+        <h2>1. Aplicaciones Cubiertas y Ámbito</h2>
+        <p>Los presentes Términos y Condiciones regulan el acceso y uso de las aplicaciones móviles y videojuegos distribuidos a través de Google Play Store y Apple App Store por <strong>techonotech</strong>, incluyendo sin limitación:</p>
+        <div class="app-badge-list">
+            <span class="app-badge">🎙️ MyRoomSound (Android / iOS)</span>
+            <span class="app-badge">🎧 CalmHz (Android / iOS)</span>
+            <span class="app-badge">🎮 VampTech: Silicon Survivor</span>
+            <span class="app-badge">🔊 Resonix: Speaker Cleaner</span>
+            <span class="app-badge">🎙️ Polygraph AI: Lie Analysis</span>
+            <span class="app-badge">🧠 Polígrafo con IA: Estrés vocal</span>
+            <span class="app-badge">🎚️ Volume Booster X Pro Equalizer</span>
+            <span class="app-badge">📻 RADIONYX - RADIO FM EQUALIZER</span>
+        </div>
 
-    <h3>Aviso de Bienestar y Seguridad Auditiva (CalmHz)</h3>
-    <p><strong>CalmHz</strong> es exclusivamente una herramienta de bienestar sonoro, enmascaramiento acústico y relajación auditiva. <strong>No es un dispositivo médico</strong> y no está diseñada para diagnosticar, tratar, curar ni prevenir ninguna enfermedad o patología auditiva. No sustituye en ningún caso la valoración o el consejo de un otorrinolaringólogo o audiólogo cualificado. El usuario es responsable de utilizar la aplicación a un volumen suave y confortable para proteger su salud auditiva.</p>
+        <h2>2. Licencia de Uso</h2>
+        <p>techonotech te concede una licencia revocable, no exclusiva, intransferible y limitada para descargar, instalar y utilizar las Aplicaciones únicamente para tu uso personal, privado y no comercial, de estricto acuerdo con los términos de este acuerdo y con las políticas de uso de Google Play y Apple App Store.</p>
+        <p>Queda expresamente prohibido:</p>
+        <ul>
+            <li>Descompilar, aplicar ingeniería inversa, desensamblar o intentar derivar el código fuente de las Aplicaciones.</li>
+            <li>Modificar, traducir, adaptar o crear obras derivadas basadas en el software o sus recursos artísticos.</li>
+            <li>Distribuir, vender, sublicenciar, alquilar o transferir copias de las Aplicaciones a terceros fuera de las tiendas oficiales autorizadas.</li>
+            <li>Burlar o vulnerar cualquier medida técnica de protección de derechos o de seguridad implementada en las Aplicaciones.</li>
+        </ul>
 
-    <h3>Aviso de Medición Acústica Orientativa (MyRoomSound)</h3>
-    <p><strong>MyRoomSound</strong> utiliza el micrófono integrado de tu dispositivo móvil para ofrecer un diagnóstico acústico rápido y comparativo (reverberación RT60 estimada, <em>flutter echo</em>, suelo de ruido y modos propios teóricos). Debido a las diferencias físicas de micrófonos y carcasas entre distintos teléfonos, las mediciones son orientativas para mejorar espacios de grabación, podcasting y estudios domésticos, y no sustituyen a instrumentación certificada ISO 3382 ni a informes periciales de ingeniería acústica.</p>
+        <h2>3. Compras Dentro de la Aplicación (In-App Purchases), Suscripciones y Ediciones Pro</h2>
+        <p>Nuestras aplicaciones pueden ofrecer compras digitales integradas o suscripciones opcionales (tales como la <em>Edición Pro</em>, desbloqueos permanentes o suscripciones opcionales):</p>
+        <ul>
+            <li><strong>Pasarelas Oficiales de Pago:</strong> Todas las transacciones económicas se gestionan de forma exclusiva y cifrada a través de las plataformas <strong>Google Play Billing</strong> (para Android) y <strong>Apple In-App Purchase</strong> (para iOS). techonotech no recopila, no procesa ni almacena datos bancarios ni números de tarjetas de crédito.</li>
+            <li><strong>Suscripciones con Renovación Automática:</strong> En las aplicaciones que ofrecen planes de suscripción (como <em>CalmHz Pro Mensual o Anual</em>), la suscripción se renueva automáticamente al finalizar cada periodo facturado salvo que el usuario la cancele al menos 24 horas antes de la fecha de renovación desde los ajustes de suscripciones de su cuenta de Google Play o Apple ID.</li>
+            <li><strong>Restauración de Compras:</strong> Si reinstalas la aplicación o cambias de dispositivo dentro del mismo ecosistema operativo (misma cuenta de Google o Apple ID), puedes restaurar tus compras o suscripciones activas sin coste adicional.</li>
+            <li><strong>Precios e Impuestos:</strong> Los precios se muestran en la moneda local del usuario directamente desde Google Play o Apple App Store e incluyen los impuestos aplicables en cada región.</li>
+            <li><strong>Política de Reembolsos:</strong> Los reembolsos están sujetos a los términos y condiciones de la tienda oficial correspondiente (políticas de reembolso de Google Play y Apple App Store).</li>
+        </ul>
 
-    <h2>4. Normas Comunitarias y Juego Limpio (Fair Play Policy)</h2>
-    <p>En videojuegos y aplicaciones que cuenten con funciones online o de clasificación mundial comunitaria (como el <strong>Ranking Mundial de VampTech: Silicon Survivor</strong>):</p>
-    <ul>
-        <li><strong>Nombres de Usuario y Alias:</strong> El jugador se compromete a no registrar apodos, alias o textos que contengan insultos, lenguaje de odio, discriminatorio, difamatorio, sexualmente explícito o que infrinjan derechos de terceros. Las Aplicaciones implementan filtros automáticos de profanidad y techonotech se reserva el derecho de anonimizar o eliminar puntuaciones asociadas a alias ofensivos.</li>
-        <li><strong>Tolerancia Cero contra Trampas (Anti-Cheat):</strong> Queda terminantemente prohibido el uso de emuladores con inyectores de memoria, bots, scripts automatizados, paquetes modificados (APKs alterados) o cualquier método destinado a manipular de forma artificial las puntuaciones, monedas Tech Bits o estadísticas de juego. Cualquier registro detectado como anómalo o que viole la coherencia matemática de la partida será rechazado o revocado en los servidores de Cloud Firestore.</li>
-    </ul>
+        <h3>Aviso de Bienestar y Seguridad Auditiva (CalmHz)</h3>
+        <p><strong>CalmHz</strong> es exclusivamente una herramienta de bienestar sonoro, enmascaramiento acústico y relajación auditiva. <strong>No es un dispositivo médico</strong> y no está diseñada para diagnosticar, tratar, curar ni prevenir ninguna enfermedad o patología auditiva. No sustituye en ningún caso la valoración o el consejo de un otorrinolaringólogo o audiólogo cualificado. El usuario es responsable de utilizar la aplicación a un volumen suave y confortable para proteger su salud auditiva.</p>
 
-    <h2>5. Publicidad de Terceros (Google AdMob)</h2>
-    <p>Las versiones gratuitas de nuestras Aplicaciones pueden mostrar publicidad o vídeos bonificados servidos por la red publicitaria <strong>Google AdMob</strong>. Al interactuar con dichos anuncios, reconoces que los anunciantes son entidades terceras independientes y que techonotech no se responsabiliza del contenido, productos o servicios promocionados por dichos terceros.</p>
+        <h3>Aviso de Medición Acústica Orientativa (MyRoomSound)</h3>
+        <p><strong>MyRoomSound</strong> utiliza el micrófono integrado de tu dispositivo móvil para ofrecer un diagnóstico acústico rápido y comparativo (reverberación RT60 estimada, <em>flutter echo</em>, suelo de ruido y modos propios teóricos). Debido a las diferencias físicas de micrófonos y carcasas entre distintos teléfonos, las mediciones son orientativas para mejorar espacios de grabación, podcasting y estudios domésticos, y no sustituyen a instrumentación certificada ISO 3382 ni a informes periciales de ingeniería acústica.</p>
 
-    <h2>6. Propiedad Intelectual</h2>
-    <p>Todos los derechos de propiedad intelectual e industrial sobre las Aplicaciones —incluyendo código fuente, algoritmos, gráficos 3D, texturas, efectos visuales, diseño sonoro, bandas sonoras, logotipos y nombres comerciales como <em>MyRoomSound</em>, <em>CalmHz</em>, <em>VampTech: Silicon Survivor</em>, <em>Resonix</em> y <em>RADIONYX</em>— son propiedad exclusiva de <strong>techonotech</strong> o de sus licenciantes legítimos, encontrándose protegidos por las leyes internacionales de propiedad intelectual y derechos de autor.</p>
+        <h2>4. Normas Comunitarias y Juego Limpio (Fair Play Policy)</h2>
+        <p>En videojuegos y aplicaciones que cuenten con funciones online o de clasificación mundial comunitaria (como el <strong>Ranking Mundial de VampTech: Silicon Survivor</strong>):</p>
+        <ul>
+            <li><strong>Nombres de Usuario y Alias:</strong> El jugador se compromete a no registrar apodos, alias o textos que contengan insultos, lenguaje de odio, discriminatorio, difamatorio, sexualmente explícito o que infrinjan derechos de terceros. Las Aplicaciones implementan filtros automáticos de profanidad y techonotech se reserva el derecho de anonimizar o eliminar puntuaciones asociadas a alias ofensivos.</li>
+            <li><strong>Tolerancia Cero contra Trampas (Anti-Cheat):</strong> Queda terminantemente prohibido el uso de emuladores con inyectores de memoria, bots, scripts automatizados, paquetes modificados (APKs alterados) o cualquier método destinado a manipular de forma artificial las puntuaciones, monedas Tech Bits o estadísticas de juego.</li>
+        </ul>
 
-    <h2>7. Exclusión de Garantías</h2>
-    <p>Las Aplicaciones se suministran "tal cual" (AS IS) y "según disponibilidad" (AS AVAILABLE), sin garantías de ningún tipo, expresas o implícitas. En la medida máxima permitida por la legislación aplicable, techonotech no garantiza que el funcionamiento de las Aplicaciones sea ininterrumpido, libre de errores o compatible con la totalidad del hardware y versiones de sistemas operativos existentes.</p>
+        <h2>5. Publicidad de Terceros (Google AdMob)</h2>
+        <p>Las versiones gratuitas de nuestras Aplicaciones pueden mostrar publicidad o vídeos bonificados servidos por la red publicitaria <strong>Google AdMob</strong>. Al interactuar con dichos anuncios, reconoces que los anunciantes son entidades terceras independientes y que techonotech no se responsabiliza del contenido, productos o servicios promocionados por dichos terceros.</p>
 
-    <h2>8. Limitación de Responsabilidad</h2>
-    <p>En ningún caso techonotech, sus desarrolladores o colaboradores serán responsables por daños indirectos, incidentales, consecuentes, especiales o punitivos derivados del uso o de la imposibilidad de uso de las Aplicaciones, incluyendo pérdida de datos, interrupción de la actividad o fallos en el dispositivo, incluso habiendo sido advertidos de la posibilidad de tales daños.</p>
+        <h2>6. Propiedad Intelectual</h2>
+        <p>Todos los derechos de propiedad intelectual e industrial sobre las Aplicaciones —incluyendo código fuente, algoritmos, gráficos 3D, texturas, efectos visuales, diseño sonoro, bandas sonoras, logotipos y nombres comerciales como <em>MyRoomSound</em>, <em>CalmHz</em>, <em>VampTech: Silicon Survivor</em>, <em>Resonix</em> y <em>RADIONYX</em>— son propiedad exclusiva de <strong>techonotech</strong> o de sus licenciantes legítimos, encontrándose protegidos por las leyes internacionales de propiedad intelectual y derechos de autor.</p>
 
-    <h2>9. Actualizaciones y Modificaciones</h2>
-    <p>Nos reservamos el derecho de actualizar, modificar o discontinuar cualquier función de las Aplicaciones en cualquier momento mediante parches de actualización distribuidos a través de Google Play Store y Apple App Store. Asimismo, estos Términos y Condiciones pueden ser revisados periódicamente para reflejar cambios legales o técnicos. La fecha de la última actualización figurará siempre en la parte superior de esta página.</p>
+        <h2>7. Exclusión de Garantías</h2>
+        <p>Las Aplicaciones se suministran "tal cual" (AS IS) y "según disponibilidad" (AS AVAILABLE), sin garantías de ningún tipo, expresas o implícitas. En la medida máxima permitida por la legislación aplicable, techonotech no garantiza que el funcionamiento de las Aplicaciones sea ininterrumpido, libre de errores o compatible con la totalidad del hardware y versiones de sistemas operativos existentes.</p>
 
-    <h2>10. Ley Aplicable y Jurisdicción</h2>
-    <p>Estos Términos y Condiciones se regirán e interpretarán de conformidad con las leyes vigentes aplicables en España y la Unión Europea, sin perjuicio de los derechos irrenunciables que correspondan a los usuarios en calidad de consumidores bajo la legislación de su país de residencia.</p>
+        <h2>8. Limitación de Responsabilidad</h2>
+        <p>En ningún caso techonotech, sus desarrolladores o colaboradores serán responsables por daños indirectos, incidentales, consecuentes, especiales o punitivos derivados del uso o de la imposibilidad de uso de las Aplicaciones, incluyendo pérdida de datos, interrupción de la actividad o fallos en el dispositivo, incluso habiendo sido advertidos de la posibilidad de tales daños.</p>
 
-    <h2>11. Contacto Legal y Soporte</h2>
-    <p>Si tienes alguna pregunta, reclamación o inquietud relativa a estos Términos Legales o al funcionamiento de cualquiera de nuestras aplicaciones, puedes ponerte en contacto con nosotros a través de:</p>
-    <p><strong>Correo electrónico de soporte:</strong> <a href="mailto:techonotechpodcast@gmail.com">techonotechpodcast@gmail.com</a></p>
+        <h2>9. Actualizaciones y Modificaciones</h2>
+        <p>Nos reservamos el derecho de actualizar, modificar o discontinuar cualquier función de las Aplicaciones en cualquier momento mediante parches de actualización distribuidos a través de Google Play Store y Apple App Store. Asimismo, estos Términos y Condiciones pueden ser revisados periódicamente para reflejar cambios legales o técnicos. La fecha de la última actualización figurará siempre en la parte superior de esta página.</p>
+
+        <h2>10. Ley Aplicable y Jurisdicción</h2>
+        <p>Estos Términos y Condiciones se regirán e interpretarán de conformidad con las leyes vigentes aplicables en España y la Unión Europea, sin perjuicio de los derechos irrenunciables que correspondan a los usuarios en calidad de consumidores bajo la legislación de su país de residencia.</p>
+
+        <h2>11. Contacto Legal y Soporte</h2>
+        <p>Si tienes alguna pregunta, reclamación o inquietud relativa a estos Términos Legales o al funcionamiento de cualquiera de nuestras aplicaciones, puedes ponerte en contacto con nosotros a través de:</p>
+        <p><strong>Correo electrónico de soporte:</strong> <a href="mailto:techonotechpodcast@gmail.com">techonotechpodcast@gmail.com</a></p>
+    </article>
+
+    <!-- ENGLISH VERSION -->
+    <article id="section-en" class="lang-section" lang="en">
+        <header>
+            <h1>Terms &amp; Conditions of Use</h1>
+            <p class="last-updated"><strong>Last updated:</strong> December 26, 2026</p>
+        </header>
+
+        <div class="highlight-box">
+            <strong>Important Legal Notice:</strong> By downloading, installing, or using any application developed by <strong>techonotech</strong> ("the Applications"), you agree to be bound by these Terms and Conditions. If you do not agree with any clause herein, please discontinue use of the Applications.
+        </div>
+
+        <h2>1. Covered Applications &amp; Scope</h2>
+        <p>These Terms govern access to and use of the mobile apps and games distributed through Google Play Store and Apple App Store by <strong>techonotech</strong>, including without limitation:</p>
+        <div class="app-badge-list">
+            <span class="app-badge">🎙️ MyRoomSound (Android / iOS)</span>
+            <span class="app-badge">🎧 CalmHz (Android / iOS)</span>
+            <span class="app-badge">🎮 VampTech: Silicon Survivor</span>
+            <span class="app-badge">🔊 Resonix: Speaker Cleaner</span>
+            <span class="app-badge">🎙️ Polygraph AI: Lie Analysis</span>
+            <span class="app-badge">🧠 Polígrafo con IA: Estrés vocal</span>
+            <span class="app-badge">🎚️ Volume Booster X Pro Equalizer</span>
+            <span class="app-badge">📻 RADIONYX - RADIO FM EQUALIZER</span>
+        </div>
+
+        <h2>2. License of Use</h2>
+        <p>techonotech grants you a revocable, non-exclusive, non-transferable, limited license to download, install, and use the Applications strictly for personal, non-commercial use in accordance with these Terms and the Google Play and Apple App Store policies.</p>
+        <p>You may not:</p>
+        <ul>
+            <li>Decompile, reverse engineer, disassemble, or attempt to derive the source code of the Applications.</li>
+            <li>Modify, translate, adapt, or create derivative works based on the software or its assets.</li>
+            <li>Redistribute, sell, sublicense, rent, or transfer copies outside the official app stores.</li>
+            <li>Bypass or circumvent any security or entitlement verification mechanisms.</li>
+        </ul>
+
+        <h2>3. In-App Purchases, Subscriptions &amp; Pro Editions</h2>
+        <p>Our apps may offer optional in-app purchases or subscriptions (such as one-time <em>Pro Editions</em>, permanent unlocks, or optional subscriptions):</p>
+        <ul>
+            <li><strong>Official Payment Platforms:</strong> All transactions are handled exclusively and securely through <strong>Google Play Billing</strong> (Android) and <strong>Apple In-App Purchase</strong> (iOS). techonotech never collects, processes, or stores credit card or banking information.</li>
+            <li><strong>Auto-Renewing Subscriptions:</strong> Where subscription plans are offered (such as <em>CalmHz Pro Monthly/Annual</em>), subscriptions automatically renew unless canceled at least 24 hours before the renewal date via your Google Play or Apple ID subscription settings.</li>
+            <li><strong>Restore Purchases:</strong> Reinstalling an app or switching devices within the same ecosystem (same Google account or Apple ID) allows you to restore active purchases or subscriptions at no extra cost.</li>
+            <li><strong>Pricing &amp; Refunds:</strong> Prices are displayed in your local currency by Google Play or Apple App Store. Refunds are governed by the respective official store's refund policies.</li>
+        </ul>
+
+        <h3>Auditory Wellness &amp; Hearing Safety Notice (CalmHz)</h3>
+        <p><strong>CalmHz</strong> is strictly a sound wellness, acoustic masking, and relaxation tool. <strong>It is not a medical device</strong> and is not intended to diagnose, treat, cure, or prevent any medical or auditory condition. Always listen at a comfortable, safe volume.</p>
+
+        <h3>Indicative Acoustic Measurement Notice (MyRoomSound)</h3>
+        <p><strong>MyRoomSound</strong> uses your smartphone's built-in microphone to provide fast comparative acoustic diagnostics (estimated RT60 reverberation, flutter echo, background noise floor, and theoretical room modes). Because physical microphones and enclosures vary across phone models, results are intended as practical guidance for improving home studios, podcast setups, and everyday rooms, and do not replace ISO 3382 certified laboratory equipment or professional acoustic engineering reports.</p>
+
+        <h2>4. Community Standards &amp; Fair Play</h2>
+        <p>In games or features with global leaderboards (such as <strong>VampTech: Silicon Survivor</strong>), offensive aliases and cheating (memory editors, bots, modified packages) are strictly prohibited and may result in score removal.</p>
+
+        <h2>5. Third-Party Advertising (Google AdMob)</h2>
+        <p>Free versions may display ads served by <strong>Google AdMob</strong>. Advertisers are independent third parties and techonotech is not responsible for third-party advertised products or services.</p>
+
+        <h2>6. Intellectual Property</h2>
+        <p>All intellectual property rights in the Applications —including source code, DSP algorithms, graphics, UI design, sound design, logos, and product names such as <em>MyRoomSound</em>, <em>CalmHz</em>, <em>VampTech: Silicon Survivor</em>, <em>Resonix</em>, and <em>RADIONYX</em>— belong exclusively to <strong>techonotech</strong> or its licensors.</p>
+
+        <h2>7. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+        <p>The Applications are provided "AS IS" and "AS AVAILABLE" without warranties of any kind. To the maximum extent permitted by applicable law, techonotech shall not be liable for indirect, incidental, consequential, or punitive damages arising from use or inability to use the Applications.</p>
+
+        <h2>8. Updates &amp; Governing Law</h2>
+        <p>We may update the Applications and these Terms periodically. These Terms are governed by the laws of Spain and the European Union, without prejudice to mandatory consumer protection rights in your country of residence.</p>
+
+        <h2>9. Legal Contact &amp; Support</h2>
+        <p>For any legal inquiry or support request:</p>
+        <p><strong>Support Email:</strong> <a href="mailto:techonotechpodcast@gmail.com">techonotechpodcast@gmail.com</a></p>
+    </article>
 
     <footer class="footer">
         <p>&copy; 2026 techonotech. Todos los derechos reservados.</p>
@@ -244,6 +344,41 @@
         </p>
     </footer>
 </div>
+
+<script>
+    function setLang(lang) {
+        var esSec = document.getElementById('section-es');
+        var enSec = document.getElementById('section-en');
+        var btnEs = document.getElementById('btn-es');
+        var btnEn = document.getElementById('btn-en');
+        if (lang === 'en') {
+            esSec.classList.remove('active');
+            enSec.classList.add('active');
+            btnEs.classList.remove('active');
+            btnEn.classList.add('active');
+            document.documentElement.lang = 'en';
+        } else {
+            enSec.classList.remove('active');
+            esSec.classList.add('active');
+            btnEn.classList.remove('active');
+            btnEs.classList.add('active');
+            document.documentElement.lang = 'es';
+        }
+    }
+
+    (function () {
+        var params = new URLSearchParams(window.location.search);
+        var qLang = params.get('lang');
+        if (qLang === 'en' || qLang === 'es') {
+            setLang(qLang);
+        } else {
+            var browserLang = (navigator.language || navigator.userLanguage || 'es').toLowerCase();
+            if (!browserLang.startsWith('es')) {
+                setLang('en');
+            }
+        }
+    })();
+</script>
 
 </body>
 </html>
