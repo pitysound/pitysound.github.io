@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyRoomSound — Privacy Policy / Política de Privacidad | techonotech</title>
+    <style>
+        :root {
+            --primary: #0071e3;
+            --primary-hover: #0077ed;
+            --accent: #10b981;
+            --text-main: #1d1d1f;
+            --text-muted: #6e6e73;
+            --bg-page: #f5f5f7;
+            --bg-card: #ffffff;
+            --border-color: #e5e5ea;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.65;
+            color: var(--text-main);
+            background-color: var(--bg-page);
+            padding: 20px;
+        }
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .brand {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+        .brand span { color: var(--primary); }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            margin-left: 18px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+        .lang-switch {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .lang-btn {
+            border: 1.5px solid var(--border-color);
+            background: #fafafc;
+            color: var(--text-main);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .lang-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+        .lang-section { display: none; }
+        .lang-section.active { display: block; }
+        h1 {
+            font-size: 2rem;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+        .last-updated {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 22px;
+        }
+        h2 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-top: 30px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 6px;
+        }
+        p {
+            margin-bottom: 14px;
+            font-size: 1rem;
+            color: #333336;
+        }
+        ul {
+            padding-left: 22px;
+            margin-bottom: 16px;
+        }
+        li {
+            margin-bottom: 8px;
+            color: #333336;
+        }
+        .highlight-box {
+            background-color: #ecfdf5;
+            border-left: 4px solid var(--accent);
+            padding: 18px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 0.96rem;
+        }
+        .meta-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 14px 0 22px 0;
+        }
+        .meta-badge {
+            background: #f0f2f5;
+            border: 1px solid var(--border-color);
+            padding: 5px 12px;
+            border-radius: 18px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: #333;
+        }
+        code {
+            background: #e8e8ed;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.88em;
+        }
+        .footer {
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 22px; }
+            h1 { font-size: 1.65rem; }
+            .nav-bar { flex-direction: column; align-items: flex-start; }
+            .nav-links a { margin-left: 0; margin-right: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <nav class="nav-bar">
+        <a href="index.html" class="brand">techono<span>tech</span></a>
+        <div class="nav-links">
+            <a href="index.html">Inicio</a>
+            <a href="privacy.html" class="active">Privacidad</a>
+            <a href="terms.html">Términos Legales</a>
+            <a href="mailto:techonotechpodcast@gmail.com">Soporte</a>
+        </div>
+    </nav>
+
+    <div class="lang-switch" role="tablist" aria-label="Language selector">
+        <button id="btn-es" class="lang-btn active" type="button" onclick="setLang('es')">🇪🇸 Español</button>
+        <button id="btn-en" class="lang-btn" type="button" onclick="setLang('en')">🇬🇧 English</button>
+    </div>
+
+    <!-- SPANISH VERSION -->
+    <article id="section-es" class="lang-section active" lang="es">
+        <header>
+            <h1>🎙️ Política de Privacidad — MyRoomSound</h1>
+            <p class="last-updated"><strong>Última actualización:</strong> 26 de diciembre de 2026</p>
+        </header>
+
+        <div class="meta-badges">
+            <span class="meta-badge">App: MyRoomSound: Easy Echo Check</span>
+            <span class="meta-badge">ID: <code>com.techonotech.myroomsound</code></span>
+            <span class="meta-badge">Plataformas: Android / iOS</span>
+            <span class="meta-badge">Desarrollador: techonotech</span>
+        </div>
+
+        <div class="highlight-box">
+            <strong>Garantía de Privacidad Acústica 100% Local:</strong> MyRoomSound analiza el sonido de tu habitación en tiempo real (3 segundos de silencio y 3 palmadas) directamente en la memoria RAM volátil de tu dispositivo. <strong>NO graba tu voz ni conversaciones, NO guarda archivos de audio en el almacenamiento y NO envía ningún sonido a servidores externos.</strong>
+        </div>
+
+        <h2>1. Responsable y Contacto</h2>
+        <p><strong>MyRoomSound</strong> es desarrollada y publicada por <strong>techonotech</strong> para Android (Google Play Store) e iOS (Apple App Store).</p>
+        <p><strong>Correo electrónico de privacidad y soporte:</strong> <a href="mailto:techonotechpodcast@gmail.com">techonotechpodcast@gmail.com</a></p>
+
+        <h2>2. Uso del Micrófono y Procesamiento DSP en RAM</h2>
+        <p>MyRoomSound solicita acceso al micrófono únicamente en el momento en que inicias una medición acústica (<em>just-in-time</em>):</p>
+        <ul>
+            <li><strong>Finalidad exclusiva:</strong> Medir el suelo de ruido de fondo (dBFS y zumbidos de 50/60 Hz) y el decaimiento acústico de 3 palmadas (tiempo de reverberación RT60, claridad directa y eco metálico / <em>flutter echo</em>).</li>
+            <li><strong>Cero grabación y cero nube:</strong> Los bloques de audio PCM se procesan exclusivamente en memoria RAM local y se descartan automáticamente al finalizar la prueba (aproximadamente 15 segundos) o al cancelar la medición.</li>
+            <li><strong>Sin acceso en segundo plano:</strong> El micrófono se libera inmediatamente cuando terminas, cancelas o pasas la aplicación a segundo plano.</li>
+        </ul>
+
+        <h2>3. Permisos Utilizados y su Propósito</h2>
+        <ul>
+            <li><strong>Android — <code>RECORD_AUDIO</code> / iOS — <code>NSMicrophoneUsageDescription</code>:</strong> Captura de audio en tiempo real durante el test acústico de 15 segundos, procesada 100% en local.</li>
+            <li><strong>Android — <code>VIBRATE</code>:</strong> Respuesta háptica discreta para confirmar cada palmada detectada o avisar si es necesario repetir una medición.</li>
+            <li><strong>Android — <code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code> y <code>com.google.android.gms.permission.AD_ID</code>:</strong> Utilizados exclusivamente para mostrar anuncios en la versión gratuita (Google AdMob), gestionar el consentimiento RGPD (UMP) y validar compras dentro de la app (Google Play Billing).</li>
+            <li><strong>Cero permisos invasivos:</strong> MyRoomSound <strong>NO</strong> solicita ubicación GPS, cámara, contactos, calendario, llamadas ni acceso a tu galería de fotos.</li>
+        </ul>
+
+        <h2>4. Datos Guardados Localmente y Tarjetas Compartibles</h2>
+        <ul>
+            <li><strong>Sin cuentas ni registro:</strong> No necesitas crear cuenta ni proporcionar nombre, correo electrónico ni datos personales para usar MyRoomSound.</li>
+            <li><strong>Historial estrictamente local:</strong> Las mediciones guardadas (puntuación 0–100, valores numéricos de RT60, ruido de fondo, fecha y nombre que tú elijas para la sala, por ejemplo «Estudio» o «Dormitorio») se almacenan únicamente en tu dispositivo (<code>SharedPreferences</code> con copia en la nube desactivada en Android y <code>UserDefaults</code> local en iOS).</li>
+            <li><strong>Exportación voluntaria de tarjeta Antes vs. Después:</strong> Si pulsas el botón de compartir en la comparativa Antes/Después, la app genera localmente una imagen PNG temporal con tus métricas numéricas y abre el menú nativo del sistema operativo para que tú decidas con quién compartirla.</li>
+            <li><strong>Control total para borrar tus datos:</strong> Puedes eliminar tu historial de mediciones en cualquier momento desde la propia aplicación o desinstalándola.</li>
+        </ul>
+
+        <h2>5. Publicidad (Google AdMob), Consentimiento RGPD (UMP) y Edición Pro</h2>
+        <ul>
+            <li><strong>Versión gratuita con anuncios no intrusivos:</strong> MyRoomSound utiliza <strong>Google AdMob</strong> para mostrar un bloque publicitario discreto en la versión gratuita. Google AdMob puede recopilar identificadores del dispositivo, interacciones con anuncios y datos de diagnóstico según la <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Política de Privacidad y Términos de Anuncios de Google</a>.</li>
+            <li><strong>Consentimiento RGPD (Google UMP):</strong> Para usuarios en el Espacio Económico Europeo (EEE) y Reino Unido, integramos <strong>Google User Messaging Platform (UMP)</strong> para solicitar y gestionar tus preferencias de privacidad antes de mostrar anuncios, incluyendo la opción de modificar tu consentimiento dentro de la app cuando corresponda.</li>
+            <li><strong>Desbloqueo Pro (Pago Único — Sin Suscripciones):</strong> Puedes adquirir el desbloqueo permanente <strong>MyRoomSound Pro</strong> (<code>myroomsound_pro_lifetime</code>) mediante <strong>Google Play Billing</strong> (Android) o <strong>Apple In-App Purchase / StoreKit 2</strong> (iOS), lo que elimina los anuncios y habilita todas las herramientas avanzadas. techonotech nunca recibe ni tiene acceso a tus datos bancarios o tarjetas.</li>
+        </ul>
+
+        <h2>6. Privacidad de Menores y Derechos del Usuario</h2>
+        <p>MyRoomSound cumple con COPPA y RGPD y no recopila a sabiendas información personal de menores de 13 años. Dado que techonotech no almacena datos personales ni grabaciones de audio en servidores externos, todos los datos de tus mediciones permanecen bajo tu control exclusivo en tu dispositivo. Para cualquier consulta de privacidad o soporte, escríbenos a <a href="mailto:techonotechpodcast@gmail.com">techonotechpodcast@gmail.com</a>.</p>
+
+        <p style="margin-top: 20px;">Ver también: <a href="privacy.html">Política de Privacidad General de techonotech</a> &bull; <a href="terms.html">Términos y Condiciones de Uso</a></p>
+    </article>
+
+    <!-- ENGLISH VERSION -->
+    <article id="section-en" class="lang-section" lang="en">
+        <header>
+            <h1>🎙️ Privacy Policy — MyRoomSound</h1>
+            <p class="last-updated"><strong>Last updated:</strong> December 26, 2026</p>
+        </header>
+
+        <div class="meta-badges">
+            <span class="meta-badge">App: MyRoomSound: Easy Echo Check</span>
+            <span class="meta-badge">App ID: <code>com.techonotech.myroomsound</code></span>
+            <span class="meta-badge">Platforms: Android / iOS</span>
+            <span class="meta-badge">Developer: techonotech</span>
+        </div>
+
+        <div class="highlight-box">
+            <strong>100% On-Device Acoustic Privacy Guarantee:</strong> MyRoomSound analyzes your room acoustics in real time (3 seconds of silence and 3 hand claps) directly inside your device's volatile memory (RAM). <strong>It NEVER records your voice or conversations, NEVER saves audio files to storage, and NEVER uploads any sound to remote servers.</strong>
+        </div>
+
+        <h2>1. Data Controller &amp; Contact</h2>
+        <p><strong>MyRoomSound</strong> is developed and published by <strong>techonotech</strong> for Android (Google Play Store) and iOS (Apple App Store).</p>
+        <p><strong>Privacy &amp; Support Email:</strong> <a href="mailto:techonotechpodcast@gmail.com">techonotechpodcast@gmail.com</a></p>
+
+        <h2>2. Microphone Usage &amp; In-RAM DSP Processing</h2>
+        <p>MyRoomSound requests microphone permission strictly <em>just-in-time</em> when you start an acoustic room check:</p>
+        <ul>
+            <li><strong>Sole technical purpose:</strong> Measure background noise floor (dBFS and 50/60 Hz hum) and acoustic decay from 3 claps (RT60 reverberation time, direct-to-reverberant clarity, and flutter echo).</li>
+            <li><strong>Zero recording &amp; zero cloud uploads:</strong> Raw PCM audio frames are processed exclusively in volatile RAM on your device and discarded immediately once the ~15-second test finishes or is canceled.</li>
+            <li><strong>No background listening:</strong> The microphone is released immediately when the measurement completes, is canceled, or when the app moves to the background.</li>
+        </ul>
+
+        <h2>3. Permissions Used &amp; Purpose</h2>
+        <ul>
+            <li><strong>Android — <code>RECORD_AUDIO</code> / iOS — <code>NSMicrophoneUsageDescription</code>:</strong> Real-time local audio analysis during the 15-second acoustic test.</li>
+            <li><strong>Android — <code>VIBRATE</code>:</strong> Subtle haptic feedback to confirm each detected clap or prompt a retry if background noise interferes.</li>
+            <li><strong>Android — <code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, and <code>com.google.android.gms.permission.AD_ID</code>:</strong> Used solely to display non-intrusive ads in the free version (Google AdMob), manage GDPR consent (UMP), and validate in-app purchases (Google Play Billing).</li>
+            <li><strong>No invasive permissions:</strong> MyRoomSound <strong>NEVER</strong> requests GPS location, camera, contacts, calendar, phone calls, or photo library access.</li>
+        </ul>
+
+        <h2>4. Local-Only History &amp; Shareable Comparison Cards</h2>
+        <ul>
+            <li><strong>No accounts required:</strong> You do not need to register or provide your name, email address, or personal profile.</li>
+            <li><strong>Local device storage only:</strong> Saved room checks (0–100 score, numerical RT60 and noise metrics, timestamp, and custom room labels such as "Studio" or "Bedroom") are stored solely on your device (Android <code>SharedPreferences</code> with cloud backup disabled; iOS local <code>UserDefaults</code>).</li>
+            <li><strong>User-initiated Before vs. After PNG sharing:</strong> When you explicitly tap Share in the Before/After comparison screen, the app renders a temporary local PNG summary card with numerical scores and opens your device's native share sheet.</li>
+            <li><strong>Full deletion control:</strong> You can delete your entire measurement history at any time directly inside the app or by uninstalling the app.</li>
+        </ul>
+
+        <h2>5. Advertising (Google AdMob), GDPR Consent (UMP) &amp; Pro Unlock</h2>
+        <ul>
+            <li><strong>Free version advertising:</strong> MyRoomSound displays a non-intrusive ad slot powered by <strong>Google AdMob</strong> in the free version. Google AdMob may collect device advertising identifiers, ad interactions, and diagnostic data under <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google's Advertising Privacy &amp; Terms</a>.</li>
+            <li><strong>GDPR Consent (Google UMP):</strong> For users in the European Economic Area (EEA) and the UK, the app integrates <strong>Google User Messaging Platform (UMP)</strong> to request and respect your advertising consent preferences before initializing ads, including in-app privacy preference management where applicable.</li>
+            <li><strong>One-Time Pro Unlock (No Subscriptions):</strong> You can unlock <strong>MyRoomSound Pro</strong> (<code>myroomsound_pro_lifetime</code>) as a one-time lifetime purchase via <strong>Google Play Billing</strong> (Android) or <strong>Apple In-App Purchase / StoreKit 2</strong> (iOS), which removes all ads and unlocks all Pro tools. techonotech never receives or accesses your payment card or banking details.</li>
+        </ul>
+
+        <h2>6. Children's Privacy &amp; Your Rights</h2>
+        <p>MyRoomSound complies with COPPA and GDPR and does not knowingly collect personal information from children under 13. Because techonotech does not store personal user data or audio recordings on remote servers, all measurement history stays strictly on your device under your full control. For any privacy or support questions, contact us at <a href="mailto:techonotechpodcast@gmail.com">techonotechpodcast@gmail.com</a>.</p>
+
+        <p style="margin-top: 20px;">See also: <a href="privacy.html">techonotech General Privacy Policy (ES)</a> &bull; <a href="terms.html">Terms of Service (ES)</a></p>
+    </article>
+
+    <footer class="footer">
+        <p>&copy; 2026 techonotech. Todos los derechos reservados.</p>
+        <p style="margin-top: 8px;">
+            <a href="index.html">Inicio</a> &bull;
+            <a href="privacy.html">Política de Privacidad</a> &bull;
+            <a href="terms.html">Términos de Servicio</a> &bull;
+            <a href="app-ads.txt">app-ads.txt</a>
+        </p>
+    </footer>
+</div>
+
+<script>
+    function setLang(lang) {
+        var esSec = document.getElementById('section-es');
+        var enSec = document.getElementById('section-en');
+        var btnEs = document.getElementById('btn-es');
+        var btnEn = document.getElementById('btn-en');
+        if (lang === 'en') {
+            esSec.classList.remove('active');
+            enSec.classList.add('active');
+            btnEs.classList.remove('active');
+            btnEn.classList.add('active');
+            document.documentElement.lang = 'en';
+        } else {
+            enSec.classList.remove('active');
+            esSec.classList.add('active');
+            btnEn.classList.remove('active');
+            btnEs.classList.add('active');
+            document.documentElement.lang = 'es';
+        }
+    }
+
+    (function () {
+        var params = new URLSearchParams(window.location.search);
+        var qLang = params.get('lang');
+        if (qLang === 'en' || qLang === 'es') {
+            setLang(qLang);
+        } else {
+            var browserLang = (navigator.language || navigator.userLanguage || 'es').toLowerCase();
+            if (!browserLang.startsWith('es')) {
+                setLang('en');
+            }
+        }
+    })();
+</script>
+
+</body>
+</html>
