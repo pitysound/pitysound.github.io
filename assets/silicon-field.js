@@ -51,17 +51,17 @@
       analyser = audioCtx.createAnalyser();
       /* 2048 samples @ 48kHz = 42.6ms window (> 16.6ms frame) so fast claps are never missed */
       analyser.fftSize = 2048;
-      analyser.smoothingTimeConstant = 0.72;
-      /* Zero-gain sink forces Chrome/Safari/Edge audio thread to pull MediaStream samples without feedback */
+      analyser.smoothingTimeConstant = 0.68;
+      /* -100 dB silent sink prevents Chromium/Safari from pruning the pull graph while remaining 100% inaudible */
       silentSink = audioCtx.createGain();
-      silentSink.gain.value = 0;
+      silentSink.gain.value = 0.00001;
       analyser.connect(silentSink);
       silentSink.connect(audioCtx.destination);
       fftData = new Uint8Array(analyser.frequencyBinCount);
       timeData = new Uint8Array(analyser.fftSize);
       floatTimeData = new Float32Array(analyser.fftSize);
     }
-    if (audioCtx.state === 'suspended') {
+    if (audioCtx.state !== 'running') {
       audioCtx.resume().catch(() => {});
     }
     return { ctx: audioCtx, analyser };
@@ -142,35 +142,52 @@
   }
 
   /* ---------- Optional RAM-Only Live Microphone Analyzer ---------- */
+  let lastMicError = null;
+  let silentAudioEl = null;
+
   async function toggleMic() {
     if (micActive) {
       stopMic();
-      return false;
+      return { ok: false, stopped: true };
     }
+    lastMicError = null;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      return false;
+      lastMicError = 'Unsupported';
+      return { ok: false, error: lastMicError };
     }
     try {
-      const { ctx, analyser: an } = ensureAudio();
-      try {
-        micStream = await navigator.mediaDevices.getUserMedia({
-          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true }
-        });
-      } catch (_) {
-        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      /* Request microphone with simple universal constraint first (most reliable across iOS/Android/Windows) */
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const track = micStream.getAudioTracks && micStream.getAudioTracks()[0];
+      if (!track || track.readyState !== 'live') {
+        lastMicError = 'NotFoundError';
+        stopMic();
+        return { ok: false, error: lastMicError };
       }
-      /* Ensure AudioContext is running after permission dialog on iOS Safari / Android Chrome */
-      if (ctx.state === 'suspended') {
+
+      /* Ensure/resume AudioContext AFTER permission resolves (required on iOS Safari & Android Chrome) */
+      const { ctx, analyser: an } = ensureAudio();
+      if (ctx.state !== 'running') {
         await ctx.resume();
       }
+
+      /* Chromium MediaStreamAudioSourceNode workaround: muted <audio> keeps stream active on all builds */
+      try {
+        silentAudioEl = document.createElement('audio');
+        silentAudioEl.muted = true;
+        silentAudioEl.srcObject = micStream;
+        silentAudioEl.play().catch(() => {});
+      } catch (_) {}
+
       micSource = ctx.createMediaStreamSource(micStream);
       micSource.connect(an);
       micActive = true;
       playSfx('toggle_on');
-      return true;
-    } catch (_) {
+      return { ok: true, label: track.label || 'Mic' };
+    } catch (err) {
+      lastMicError = (err && err.name) || 'NotAllowedError';
       micActive = false;
-      return false;
+      return { ok: false, error: lastMicError };
     }
   }
 
@@ -178,10 +195,18 @@
     try {
       if (micSource) micSource.disconnect();
       if (micStream) micStream.getTracks().forEach((t) => t.stop());
+      if (silentAudioEl) {
+        silentAudioEl.pause();
+        silentAudioEl.srcObject = null;
+      }
     } catch (_) {}
     micSource = null;
     micStream = null;
+    silentAudioEl = null;
     micActive = false;
+    clapState = 'idle';
+    const liveReadout = document.getElementById('clapReadout');
+    if (liveReadout) liveReadout.classList.remove('visible');
     playSfx('toggle_off');
   }
 
@@ -234,6 +259,15 @@
     state.mid = Math.min(1, m / (80 * 170));
     state.high = Math.min(1, h / (144 * 140));
 
+    /* Always show live dB readout on oscilloscope while mic is active (unless frozen clap result is shown) */
+    const liveReadout = document.getElementById('clapReadout');
+    if (liveReadout && micActive && clapState !== 'result') {
+      liveReadout.textContent = clapState === 'armed'
+        ? `MIC · ${state.db} dB`
+        : `MIC LIVE · ${state.db} dB`;
+      liveReadout.classList.add('visible');
+    }
+
     /* Clap Impulse Test measurement state machine */
     const nowMs = performance.now();
     if (clapState === 'armed') {
@@ -242,13 +276,8 @@
         clapFloor = Math.max(0.004, clapFloor * 0.75 + rms * 0.25);
       } else {
         clapFloor = Math.max(0.003, clapFloor * 0.94 + rms * 0.06);
-        const liveReadout = document.getElementById('clapReadout');
-        if (liveReadout) {
-          liveReadout.textContent = `MIC · ${state.db} dB`;
-          liveReadout.classList.add('visible');
-        }
-        const threshold = Math.max(0.045, clapFloor * 3.2);
-        if (peakSample > threshold && (peakSample - prevRawPeak > 0.025 || peakSample > 0.14)) {
+        const threshold = Math.max(0.035, clapFloor * 3.0);
+        if (peakSample > threshold && (peakSample - prevRawPeak > 0.02 || peakSample > 0.11)) {
           clapState = 'measuring';
           clapPeakTime = nowMs;
           clapPeakDb = Math.max(-45, Math.min(0, Math.round(20 * Math.log10(Math.max(0.0005, peakSample)))));
@@ -647,20 +676,20 @@
   async function armClapTest() {
     if (clapState === 'armed') {
       clapState = 'idle';
-      return 'cancelled';
+      return { ok: true, cancelled: true };
     }
     if (!micActive) {
-      const ok = await toggleMic();
-      if (!ok) return false;
-    } else if (audioCtx && audioCtx.state === 'suspended') {
+      const res = await toggleMic();
+      if (!res || !res.ok) return { ok: false, error: (res && res.error) || 'NotAllowedError' };
+    } else if (audioCtx && audioCtx.state !== 'running') {
       await audioCtx.resume();
     }
     clapState = 'armed';
     clapArmedAt = performance.now();
-    clapFloor = 0.008;
+    clapFloor = 0.006;
     clapResult = null;
     clapCurve = [];
-    return true;
+    return { ok: true };
   }
 
   window.TECHONOTECH_ENGINE = {

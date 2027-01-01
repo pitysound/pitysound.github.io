@@ -306,6 +306,12 @@
     showToast(next ? I18N.t('toast_sfx_on', currentLang) : I18N.t('toast_sfx_off', currentLang));
   }
 
+  function formatMicError(code) {
+    if (code === 'NotFoundError') return I18N.t('toast_mic_notfound', currentLang);
+    if (code === 'NotReadableError') return I18N.t('toast_mic_busy', currentLang);
+    return I18N.t('toast_mic_denied', currentLang);
+  }
+
   async function handleMicToggle() {
     if (!ENG) return;
     if (ENG.isMicActive()) {
@@ -316,11 +322,14 @@
           b.setAttribute('aria-pressed', 'false');
         }
       });
+      if (clapBtn) clapBtn.classList.remove('armed');
+      if (clapBtnLabel) clapBtnLabel.textContent = I18N.t('clap_btn', currentLang);
       showToast(I18N.t('toast_mic_off', currentLang));
       return;
     }
-    const ok = await ENG.toggleMic();
-    if (ok) {
+    if (mobileDrawer) mobileDrawer.classList.remove('open');
+    const res = await ENG.toggleMic();
+    if (res && res.ok) {
       [micBtn, mobileMicBtn].forEach((b) => {
         if (b) {
           b.classList.add('live');
@@ -330,7 +339,7 @@
       ENG.triggerBurst(null, null, true);
       showToast(I18N.t('toast_mic_on', currentLang));
     } else {
-      showToast(I18N.t('toast_mic_denied', currentLang));
+      showToast(formatMicError(res && res.error));
     }
   }
 
@@ -353,14 +362,13 @@
   async function runClapTest() {
     if (!ENG || !clapBtn) return;
     const res = await ENG.armClapTest();
-    if (res === 'cancelled') {
+    if (res && res.cancelled) {
       clapBtn.classList.remove('armed');
       if (clapBtnLabel) clapBtnLabel.textContent = I18N.t('clap_btn', currentLang);
-      if (clapReadout) clapReadout.classList.remove('visible');
       return;
     }
-    if (!res) {
-      showToast(I18N.t('toast_mic_denied', currentLang));
+    if (!res || !res.ok) {
+      showToast(formatMicError(res && res.error));
       return;
     }
     [micBtn, mobileMicBtn].forEach((b) => {
