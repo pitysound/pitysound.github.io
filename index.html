@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; media-src 'self' mediastream: blob:; base-uri 'self'; form-action 'self';">
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self' mediastream: blob:; base-uri 'self'; form-action 'self';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>techonotech — Audio Engineering, Acoustics & Local-First Mobile Apps</title>
   <meta name="description"
@@ -30,13 +30,8 @@
   <meta name="twitter:description"
     content="MyRoomSound, Resonix, CalmHz, Pitch Flow, Polygraph AI, VampTech, Volume Booster y Radionyx.">
 
-  <!-- Typography: Industrial Condensed Poster + Humanist Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"
-    rel="stylesheet">
-
+  <!-- Typography: Self-Hosted Local WOFF2 Fonts (Zero External Requests, 100% GDPR) -->
+  <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="assets/styles.css?v=5">
 
   <!-- Structured Data for Google Search -->
@@ -455,7 +450,8 @@
           <span style="font-size: 0.9rem; font-weight: 600;" data-i18n="legal_title">Documentación legal y cumplimiento
             de tiendas</span>
           <div class="legal-links">
-            <a class="legal-pill" href="privacy.html" data-i18n="legal_privacy">Privacidad General (ES/EN)</a>
+            <a class="legal-pill" href="legal.html" data-i18n="legal_web">Aviso Legal y Cookies Web</a>
+            <a class="legal-pill" href="privacy.html" data-i18n="legal_privacy">Privacidad Apps (ES/EN)</a>
             <a class="legal-pill" href="privacy-myroomsound.html" data-i18n="legal_mrs">Privacidad MyRoomSound</a>
             <a class="legal-pill" href="terms.html" data-i18n="legal_terms">Términos de Servicio</a>
             <a class="legal-pill" href="app-ads.txt" data-i18n="legal_ads">app-ads.txt</a>
@@ -491,6 +487,8 @@
         &nbsp;·&nbsp;
         <a href="links/">Link Hub</a>
         &nbsp;·&nbsp;
+        <a href="legal.html" data-i18n="legal_web_short">Legal &amp; Cookies</a>
+        &nbsp;·&nbsp;
         <span>© 2026–2027 techonotech</span>
       </div>
     </div>
@@ -515,7 +513,7 @@
     </div>
   </div>
 
-  <script src="assets/i18n.js?v=7"></script>
+  <script src="assets/i18n.js?v=8"></script>
   <script src="assets/apps-data.js?v=7"></script>
   <script src="assets/silicon-field.js?v=7"></script>
   <script src="assets/audio-lab.js?v=7"></script>
