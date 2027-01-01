@@ -9,8 +9,10 @@
 (function () {
   let audioCtx = null;
   let analyser = null;
+  let silentSink = null;
   let fftData = null;
   let timeData = null;
+  let floatTimeData = null;
   let micStream = null;
   let micSource = null;
   let micActive = false;
@@ -50,8 +52,14 @@
       /* 2048 samples @ 48kHz = 42.6ms window (> 16.6ms frame) so fast claps are never missed */
       analyser.fftSize = 2048;
       analyser.smoothingTimeConstant = 0.72;
+      /* Zero-gain sink forces Chrome/Safari/Edge audio thread to pull MediaStream samples without feedback */
+      silentSink = audioCtx.createGain();
+      silentSink.gain.value = 0;
+      analyser.connect(silentSink);
+      silentSink.connect(audioCtx.destination);
       fftData = new Uint8Array(analyser.frequencyBinCount);
       timeData = new Uint8Array(analyser.fftSize);
+      floatTimeData = new Float32Array(analyser.fftSize);
     }
     if (audioCtx.state === 'suspended') {
       audioCtx.resume().catch(() => {});
@@ -195,17 +203,28 @@
 
     let sumSq = 0;
     let peakSample = 0;
-    for (let i = 0; i < timeData.length; i++) {
-      const v = (timeData[i] - 128) / 128;
-      sumSq += v * v;
-      const av = Math.abs(v);
-      if (av > peakSample) peakSample = av;
+    if (typeof analyser.getFloatTimeDomainData === 'function' && floatTimeData) {
+      analyser.getFloatTimeDomainData(floatTimeData);
+      for (let i = 0; i < floatTimeData.length; i++) {
+        const v = floatTimeData[i];
+        sumSq += v * v;
+        const av = Math.abs(v);
+        if (av > peakSample) peakSample = av;
+      }
+    } else {
+      for (let i = 0; i < timeData.length; i++) {
+        const v = (timeData[i] - 128) / 128;
+        sumSq += v * v;
+        const av = Math.abs(v);
+        if (av > peakSample) peakSample = av;
+      }
     }
-    const rms = Math.sqrt(sumSq / timeData.length);
-    const boosted = Math.min(1, rms * 4.2);
-    state.level = state.level * 0.6 + boosted * 0.4;
-    state.peak = Math.min(1, peakSample * 1.6);
-    state.db = rms > 0.0005 ? Math.max(-60, Math.round(20 * Math.log10(rms))) : -60;
+    const sampleLen = floatTimeData ? floatTimeData.length : timeData.length;
+    const rms = Math.sqrt(sumSq / sampleLen);
+    const boosted = Math.min(1, rms * 5.2);
+    state.level = state.level * 0.55 + boosted * 0.45;
+    state.peak = Math.min(1, peakSample * 1.8);
+    state.db = rms > 0.0001 ? Math.max(-60, Math.round(20 * Math.log10(rms))) : -60;
 
     let b = 0, m = 0, h = 0;
     for (let i = 1; i < 16; i++) b += fftData[i];
@@ -218,21 +237,21 @@
     /* Clap Impulse Test measurement state machine */
     const nowMs = performance.now();
     if (clapState === 'armed') {
-      /* 220ms warmup after tapping button so tap noise doesn't false-trigger */
-      if (nowMs - clapArmedAt < 220) {
-        clapFloor = Math.max(0.008, clapFloor * 0.8 + rms * 0.2);
+      /* 260ms warmup after click/tap so button noise doesn't false-trigger */
+      if (nowMs - clapArmedAt < 260) {
+        clapFloor = Math.max(0.004, clapFloor * 0.75 + rms * 0.25);
       } else {
-        clapFloor = Math.max(0.005, clapFloor * 0.94 + rms * 0.06);
+        clapFloor = Math.max(0.003, clapFloor * 0.94 + rms * 0.06);
         const liveReadout = document.getElementById('clapReadout');
         if (liveReadout) {
-          liveReadout.textContent = `MIC LIVE · ${state.db} dB`;
+          liveReadout.textContent = `MIC · ${state.db} dB`;
           liveReadout.classList.add('visible');
         }
-        const threshold = Math.max(0.085, clapFloor * 3.6);
-        if (peakSample > threshold && (peakSample - prevRawPeak > 0.04 || peakSample > 0.22)) {
+        const threshold = Math.max(0.045, clapFloor * 3.2);
+        if (peakSample > threshold && (peakSample - prevRawPeak > 0.025 || peakSample > 0.14)) {
           clapState = 'measuring';
           clapPeakTime = nowMs;
-          clapPeakDb = Math.max(-45, Math.min(0, Math.round(20 * Math.log10(Math.max(0.001, peakSample)))));
+          clapPeakDb = Math.max(-45, Math.min(0, Math.round(20 * Math.log10(Math.max(0.0005, peakSample)))));
           clapCurve = [1.0];
           triggerPcbBurst(null, null, true);
           triggerPcbBurst(null, null, true);
@@ -240,9 +259,9 @@
       }
     } else if (clapState === 'measuring') {
       const elapsed = (nowMs - clapPeakTime) / 1000;
-      const normAmp = Math.min(1, Math.max(rms * 5.0, peakSample * 1.3));
+      const normAmp = Math.min(1, Math.max(rms * 6.0, peakSample * 1.5));
       clapCurve.push(normAmp);
-      const quietEnough = rms < Math.max(0.012, clapFloor * 1.8) && elapsed > 0.22;
+      const quietEnough = rms < Math.max(0.008, clapFloor * 1.8) && elapsed > 0.22;
       if (quietEnough || elapsed >= 1.5) {
         const decaySec = Math.max(0.24, Math.min(1.85, elapsed * 1.15));
         clapResult = {
@@ -260,7 +279,7 @@
     }
 
     /* Ambient clap / transient impulse detector -> trigger PCB surge */
-    if (clapState !== 'armed' && peakSample > 0.22 && peakSample - prevRawPeak > 0.1) {
+    if (clapState !== 'armed' && peakSample > 0.16 && peakSample - prevRawPeak > 0.07) {
       triggerPcbBurst(null, null, true);
     }
     prevRawPeak = peakSample;
@@ -626,6 +645,10 @@
   requestAnimationFrame(renderFrame);
 
   async function armClapTest() {
+    if (clapState === 'armed') {
+      clapState = 'idle';
+      return 'cancelled';
+    }
     if (!micActive) {
       const ok = await toggleMic();
       if (!ok) return false;
@@ -634,7 +657,7 @@
     }
     clapState = 'armed';
     clapArmedAt = performance.now();
-    clapFloor = 0.015;
+    clapFloor = 0.008;
     clapResult = null;
     clapCurve = [];
     return true;

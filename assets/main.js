@@ -352,18 +352,29 @@
 
   async function runClapTest() {
     if (!ENG || !clapBtn) return;
-    const ok = await ENG.armClapTest();
-    if (!ok) {
+    const res = await ENG.armClapTest();
+    if (res === 'cancelled') {
+      clapBtn.classList.remove('armed');
+      if (clapBtnLabel) clapBtnLabel.textContent = I18N.t('clap_btn', currentLang);
+      if (clapReadout) clapReadout.classList.remove('visible');
+      return;
+    }
+    if (!res) {
       showToast(I18N.t('toast_mic_denied', currentLang));
       return;
     }
-    if (micBtn) {
-      micBtn.classList.add('live');
-      micBtn.setAttribute('aria-pressed', 'true');
-    }
+    [micBtn, mobileMicBtn].forEach((b) => {
+      if (b) {
+        b.classList.add('live');
+        b.setAttribute('aria-pressed', 'true');
+      }
+    });
     clapBtn.classList.add('armed');
     if (clapBtnLabel) clapBtnLabel.textContent = I18N.t('clap_armed', currentLang);
-    if (clapReadout) clapReadout.classList.remove('visible');
+    if (clapReadout) {
+      clapReadout.textContent = 'MIC · -- dB';
+      clapReadout.classList.add('visible');
+    }
   }
 
   if (clapBtn) {
