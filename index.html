@@ -1,333 +1,501 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>techonotech - Centro de Soporte, Privacidad y Términos Legales</title>
-    <style>
-        :root {
-            --primary: #0071e3;
-            --primary-hover: #0077ed;
-            --accent: #00f5a0;
-            --brand-orange: #ff6d00;
-            --text-main: #1d1d1f;
-            --text-muted: #6e6e73;
-            --bg-page: #f5f5f7;
-            --bg-card: #ffffff;
-            --border-color: #e5e5ea;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.65;
-            color: var(--text-main);
-            background-color: var(--bg-page);
-            padding: 20px;
-        }
-        .container {
-            max-width: 860px;
-            margin: 0 auto;
-            background: var(--bg-card);
-            padding: 40px;
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-        }
-        .nav-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-bottom: 20px;
-            margin-bottom: 30px;
-            border-bottom: 1px solid var(--border-color);
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-        .brand {
-            font-size: 1.35rem;
-            font-weight: 800;
-            color: var(--text-main);
-            text-decoration: none;
-            letter-spacing: -0.5px;
-        }
-        .brand span { color: var(--primary); }
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.95rem;
-            margin-left: 18px;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-        .nav-links a:hover, .nav-links a.active {
-            color: var(--primary);
-        }
-        .hero {
-            text-align: center;
-            padding: 20px 0 35px 0;
-            border-bottom: 1px solid var(--border-color);
-            margin-bottom: 35px;
-        }
-        h1 {
-            font-size: 2.3rem;
-            color: var(--text-main);
-            letter-spacing: -0.5px;
-            margin-bottom: 10px;
-        }
-        .subtitle {
-            font-size: 1.15rem;
-            color: var(--text-muted);
-            max-width: 620px;
-            margin: 0 auto 24px auto;
-        }
-        .btn-support {
-            display: inline-block;
-            background-color: var(--primary);
-            color: white;
-            padding: 13px 28px;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 12px rgba(0, 113, 227, 0.25);
-        }
-        .btn-support:hover {
-            background-color: var(--primary-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(0, 113, 227, 0.35);
-        }
-        h2 {
-            font-size: 1.4rem;
-            color: var(--primary);
-            margin-top: 35px;
-            margin-bottom: 18px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 8px;
-        }
-        .app-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 16px;
-            margin-bottom: 30px;
-        }
-        .app-card {
-            background: #fafafc;
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .app-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
-        }
-        .app-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 6px;
-        }
-        .app-platform {
-            display: inline-block;
-            align-self: flex-start;
-            font-size: 0.75rem;
-            font-weight: 700;
-            background: #e8e8ed;
-            color: #444;
-            padding: 2px 8px;
-            border-radius: 10px;
-            margin-bottom: 8px;
-        }
-        .app-card p {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            line-height: 1.45;
-        }
-        .app-privacy-link {
-            margin-top: auto;
-            padding-top: 12px;
-        }
-        .app-privacy-link a {
-            color: var(--primary);
-            font-weight: 600;
-            text-decoration: none;
-            font-size: 0.85rem;
-        }
-        .app-privacy-link a:hover {
-            text-decoration: underline;
-        }
-        .legal-summary {
-            background: #f9fbfd;
-            border: 1px solid #d4e3f5;
-            border-left: 4px solid var(--primary);
-            border-radius: 10px;
-            padding: 22px;
-            margin: 25px 0;
-        }
-        .legal-summary h3 {
-            color: var(--primary);
-            font-size: 1.15rem;
-            margin-bottom: 10px;
-        }
-        .legal-summary p {
-            font-size: 0.95rem;
-            color: #333336;
-            margin-bottom: 12px;
-        }
-        .legal-buttons {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 15px;
-        }
-        .btn-outline {
-            display: inline-block;
-            border: 1.5px solid var(--primary);
-            color: var(--primary);
-            padding: 10px 20px;
-            border-radius: 20px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: all 0.2s;
-        }
-        .btn-outline:hover {
-            background-color: var(--primary);
-            color: white;
-        }
-        .footer {
-            margin-top: 50px;
-            padding-top: 25px;
-            border-top: 1px solid var(--border-color);
-            text-align: center;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-        .footer a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-        .footer a:hover {
-            text-decoration: underline;
-        }
-        @media (max-width: 600px) {
-            .container { padding: 22px; }
-            h1 { font-size: 1.8rem; }
-            .nav-bar { flex-direction: column; align-items: flex-start; }
-            .nav-links a { margin-left: 0; margin-right: 15px; }
-            .legal-buttons { flex-direction: column; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; media-src 'self'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>techonotech — Audio Engineering, Acoustics & Local-First Mobile Apps</title>
+  <meta name="description"
+    content="Aplicaciones móviles de precisión acústica, bienestar auditivo y audio DSP por techonotech: MyRoomSound, Resonix Speaker Cleaner, CalmHz Tinnitus, Pitch Flow, Polygraph AI, VampTech, Volume Booster y Radionyx.">
+  <meta name="keywords"
+    content="techonotech, MyRoomSound, RT60, Resonix speaker cleaner, limpiar altavoz, CalmHz tinnitus acúfenos, Pitch Flow afinador vocal, Polygraph AI, VampTech roguelike, Volume Booster, Radionyx">
+  <meta name="theme-color" content="#08080a">
+  <link rel="canonical" href="https://techonotech.com/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="techonotech">
+  <meta property="og:title" content="techonotech — Precision Audio & Local-First Apps">
+  <meta property="og:description"
+    content="8 aplicaciones de ingeniería de sonido, diagnóstico acústico de salas, alivio de acúfenos y entretenimiento. Procesamiento 100% local en iOS y Android.">
+  <meta property="og:url" content="https://techonotech.com/">
+  <meta property="og:image" content="https://techonotech.com/assets/logo-techonotech.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://techonotech.com/assets/logo-techonotech.jpg">
+  <meta name="twitter:title" content="techonotech — Precision Audio & Local-First Apps">
+  <meta name="twitter:description"
+    content="MyRoomSound, Resonix, CalmHz, Pitch Flow, Polygraph AI, VampTech, Volume Booster y Radionyx.">
+
+  <!-- Typography: Industrial Condensed Poster + Humanist Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/styles.css">
+
+  <!-- Structured Data for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "techonotech",
+    "url": "https://techonotech.com/",
+    "email": "techonotechpodcast@gmail.com",
+    "description": "Independent mobile software studio focused on acoustic diagnostics, hearing wellness, DSP audio utilities, and 3D games with local-first privacy."
+  }
+  </script>
 </head>
+
 <body>
+  <div class="bg-edge-glow" aria-hidden="true"></div>
+  <canvas id="pcbCanvas" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
 
-<div class="container">
-    <nav class="nav-bar">
-        <a href="index.html" class="brand">techono<span>tech</span></a>
-        <div class="nav-links">
-            <a href="index.html" class="active">Inicio</a>
-            <a href="privacy.html">Privacidad</a>
-            <a href="terms.html">Términos Legales</a>
-            <a href="mailto:techonotechpodcast@gmail.com">Soporte</a>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="./" class="brand-mark" aria-label="techonotech home">
+        <img class="brand-logo" src="assets/logo-nav.jpg" alt="techonotech logo" width="34" height="34">
+        <span class="brand-word">techono<span>tech</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#apps" data-i18n="nav_apps">Aplicaciones</a>
+        <a href="#lab" data-i18n="nav_lab">Herramientas Web</a>
+        <a href="#privacy" data-i18n="nav_privacy">Privacidad</a>
+        <a href="mailto:techonotechpodcast@gmail.com" data-i18n="nav_support">Soporte</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="hw-controls" role="group" aria-label="Interactive console controls">
+          <button type="button" id="cmdOpenBtn" class="cmd-trigger" title="Command Palette (Ctrl+K)">
+            <span>⌘K</span>
+          </button>
+          <button type="button" id="sfxToggleBtn" class="hw-btn" aria-pressed="false" title="Tactile UI Sound">
+            <span class="hw-led"></span>
+            <span>SFX</span>
+          </button>
+          <button type="button" id="micLiveBtn" class="hw-btn hw-mic" aria-pressed="false"
+            title="Live Microphone Reactive Mode (100% RAM)">
+            <span class="hw-led"></span>
+            <span>MIC LIVE</span>
+            <span class="header-vu" id="headerVu" aria-hidden="true">
+              <i class="vu-seg"></i><i class="vu-seg"></i><i class="vu-seg"></i><i class="vu-seg"></i><i
+                class="vu-seg"></i>
+            </span>
+          </button>
         </div>
-    </nav>
-
-    <div class="hero">
-        <h1>techonotech</h1>
-        <p class="subtitle">Centro Oficial de Soporte, Transparencia de Datos y Términos Legales para nuestras aplicaciones móviles y videojuegos en Android e iOS.</p>
-        <a href="mailto:techonotechpodcast@gmail.com" class="btn-support">✉️ Contactar con Soporte Técnico</a>
+        <div id="langDropdown"></div>
+        <a href="links/" class="btn-nav-hub">
+          <span data-i18n="nav_hub">Link en Bio</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <section>
-        <h2>🎮 Videojuegos y Aplicaciones Publicadas</h2>
-        <div class="app-grid">
-            <div class="app-card" style="border-top: 3px solid #10b981;">
-                <span class="app-platform">Android / iOS</span>
-                <div class="app-title">🎙️ MyRoomSound</div>
-                <p>Diagnóstico acústico de salas en 15 segundos con 3 palmadas: mide eco (RT60), flutter echo, ruido de fondo, compara Antes vs. Después y descubre dónde colocar tu micrófono. Procesamiento 100% local en RAM.</p>
-                <p class="app-privacy-link"><a href="privacy-myroomsound.html">🔒 Política de Privacidad (ES / EN) &rarr;</a></p>
-            </div>
-            <div class="app-card" style="border-top: 3px solid #7c3aed;">
-                <span class="app-platform">Android / iOS</span>
-                <div class="app-title">🎧 CalmHz</div>
-                <p>Herramienta de bienestar auditivo y relajación sonora con calibrador de frecuencia, filtro Notch en tiempo real y paisajes sonoros procedurales 100% offline.</p>
-                <p class="app-privacy-link"><a href="privacy.html#calmhz">🔒 Política de Privacidad (ES / EN) &rarr;</a></p>
-            </div>
-            <div class="app-card" style="border-top: 3px solid var(--brand-orange);">
-                <span class="app-platform">Android / iOS</span>
-                <div class="app-title">⚡ VampTech: Silicon Survivor</div>
-                <p>Juego de acción roguelite 3D con combates isométricos a 60 FPS, 5 operadores desbloqueables, sistema de mejoras tácticas y ranking mundial global en Cloud Firestore.</p>
-                <p class="app-privacy-link"><a href="privacy.html#vamptech">🔒 Política de Privacidad (ES / EN) &rarr;</a></p>
-            </div>
-            <div class="app-card" style="border-top: 3px solid var(--primary);">
-                <span class="app-platform">Android / iOS</span>
-                <div class="app-title">🔊 Resonix: Speaker Cleaner</div>
-                <p>Herramienta acústica de expulsión de agua y limpieza de altavoces mediante ondas sonoras subsónicas y prueba espectral de volumen en tiempo real.</p>
-                <p class="app-privacy-link"><a href="privacy.html#audio-apps">🔒 Política de Privacidad (ES / EN) &rarr;</a></p>
-            </div>
-            <div class="app-card" style="border-top: 3px solid #b388ff;">
-                <span class="app-platform">iOS</span>
-                <div class="app-title">🎙️ Polygraph AI: Lie Analysis</div>
-                <p>Aplicación de entretenimiento con análisis vocal en tiempo real procesado de forma estrictamente local en el procesador del dispositivo.</p>
-                <p class="app-privacy-link"><a href="privacy.html#audio-apps">🔒 Política de Privacidad (ES / EN) &rarr;</a></p>
-            </div>
-            <div class="app-card" style="border-top: 3px solid var(--accent);">
-                <span class="app-platform">Android</span>
-                <div class="app-title">🧠 Polígrafo con IA: Estrés vocal</div>
-                <p>Detector de estrés vocal en tiempo real. Análisis acústico 100% en memoria volátil sin grabación de audio ni almacenamiento externo.</p>
-                <p class="app-privacy-link"><a href="privacy.html#audio-apps">🔒 Política de Privacidad (ES / EN) &rarr;</a></p>
-            </div>
-            <div class="app-card" style="border-top: 3px solid #ffab40;">
-                <span class="app-platform">Android</span>
-                <div class="app-title">🎚️ Volume Booster X Pro Equalizer</div>
-                <p>Potenciador de sonido y ecualizador multibanda con control preciso de frecuencias, virtualizador estéreo y presets de graves.</p>
-                <p class="app-privacy-link"><a href="privacy.html#audio-apps">🔒 Política de Privacidad (ES / EN) &rarr;</a></p>
-            </div>
-            <div class="app-card" style="border-top: 3px solid #ff1744;">
-                <span class="app-platform">Android</span>
-                <div class="app-title">📻 RADIONYX - RADIO FM EQUALIZER</div>
-                <p>Reproductor y sintonizador de streaming y radio de alta fidelidad con motor de ecualización en tiempo real y audio HD.</p>
-                <p class="app-privacy-link"><a href="privacy.html#audio-apps">🔒 Política de Privacidad (ES / EN) &rarr;</a></p>
-            </div>
-        </div>
-    </section>
-
-    <div class="legal-summary">
-        <h3>🛡️ Compromiso de Privacidad y Términos Legales</h3>
-        <p>En <strong>techonotech</strong> cumplimos rigurosamente las políticas de desarrollo de Google Play Console y Apple App Store:</p>
-        <ul style="padding-left: 20px; margin-bottom: 12px; font-size: 0.92rem; color: #444;">
-            <li><strong>Privacidad 100% Local en MyRoomSound:</strong> Analiza el eco y el ruido de tu habitación en tiempo real dentro de la memoria RAM del dispositivo. Nunca graba tu voz, nunca guarda archivos de audio y nunca envía sonido a servidores externos.</li>
-            <li><strong>Privacidad 100% Offline en CalmHz:</strong> Tus frecuencias calibradas, mezclas y diario de bienestar se guardan únicamente en tu dispositivo, sin cuentas, sin micrófono y sin servidores externos.</li>
-            <li><strong>Privacidad de VampTech:</strong> Guardado de partidas 100% local en tu dispositivo. El Ranking Mundial no almacena datos personales ni cuentas; solo el apodo y la puntuación voluntariamente transmitida.</li>
-            <li><strong>Cero Grabación de Voz:</strong> Nuestras utilidades de audio procesan las frecuencias en la memoria RAM del teléfono sin grabar ni enviar sonido a ningún servidor.</li>
-            <li><strong>Pagos y Suscripciones Seguras:</strong> Todas las transacciones se realizan mediante Google Play Billing y Apple In-App Purchase. No tenemos acceso a tus datos bancarios ni tarjetas.</li>
-            <li><strong>Publicidad Transparente:</strong> Anuncios no invasivos suministrados por Google AdMob respetando tus preferencias de privacidad.</li>
-        </ul>
-        <div class="legal-buttons">
-            <a href="privacy.html" class="btn-outline">📄 Política de Privacidad Completa (ES / EN)</a>
-            <a href="privacy-myroomsound.html" class="btn-outline">🎙️ Privacidad MyRoomSound (ES / EN)</a>
-            <a href="terms.html" class="btn-outline">📜 Términos y Condiciones (ES / EN)</a>
-        </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#apps" data-i18n="nav_apps">Aplicaciones</a>
+      <a href="#lab" data-i18n="nav_lab">Herramientas Web</a>
+      <a href="#privacy" data-i18n="nav_privacy">Privacidad</a>
+      <a href="links/" data-i18n="nav_hub">Link en Bio ↗</a>
+      <a href="mailto:techonotechpodcast@gmail.com" data-i18n="nav_support">Soporte</a>
     </div>
+  </header>
 
-    <section>
-        <h2>📬 Contacto y Soporte</h2>
-        <p>Si tienes alguna consulta técnica, deseas solicitar la eliminación de un alias en el ranking de VampTech o necesitas asistencia con alguna compra:</p>
-        <p><strong>Correo electrónico oficial:</strong> <a href="mailto:techonotechpodcast@gmail.com" style="color: var(--primary); font-weight: 600;">techonotechpodcast@gmail.com</a></p>
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow" data-i18n="hero_eyebrow">techonotech · Estudio independiente iOS &amp; Android</div>
+
+          <h1>
+            <span data-i18n="hero_title_1">Apps hechas para</span><br>
+            <span class="hero-dim" data-i18n="hero_title_2">correr en tu móvil</span><span
+              class="accent-orange">,</span><br>
+            <span data-i18n="hero_title_3">no en la nube</span><span class="accent-orange">.</span>
+          </h1>
+
+          <p class="hero-lead" data-i18n="hero_lead">
+            Diseñamos aplicaciones móviles de diagnóstico acústico, bienestar auditivo, audio DSP y entretenimiento que
+            procesan todo en la memoria local de tu dispositivo — sin cuentas ni grabaciones en la nube.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#apps" class="btn-primary">
+              <span data-i18n="hero_cta_apps">Explorar las 8 apps</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a href="#lab" class="btn-secondary">
+              <span data-i18n="hero_cta_lab">Probar herramientas gratis</span>
+            </a>
+          </div>
+
+          <div class="hero-specs">
+            <div class="spec-item">
+              <span class="spec-value" data-i18n="spec_1_val">8 Apps</span>
+              <span class="spec-label" data-i18n="spec_1_lbl">Publicadas iOS &amp; Android</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-value" data-i18n="spec_2_val">100% RAM</span>
+              <span class="spec-label" data-i18n="spec_2_lbl">Procesamiento local</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-value" data-i18n="spec_3_val">0 Cuentas</span>
+              <span class="spec-label" data-i18n="spec_3_lbl">Sin registro ni nube</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Studio Hardware Monitor / Featured Release -->
+        <aside class="studio-monitor" aria-label="Featured Release">
+          <div class="monitor-bar">
+            <span data-i18n="monitor_title">DSP_MONITOR // RT60_IMPULSE</span>
+            <span class="monitor-status">
+              <span class="monitor-status-dot" aria-hidden="true"></span>
+              <span data-i18n="monitor_status">LOCAL RAM ENGINE</span>
+            </span>
+          </div>
+
+          <div class="oscilloscope-wrap">
+            <canvas id="heroScope"></canvas>
+            <div class="scope-overlay-labels">
+              <span>20 Hz — 16 kHz</span>
+              <span>-28 dB NOTCH / RT60</span>
+            </div>
+            <div class="scope-bottom-hud">
+              <button type="button" id="clapTestBtn" class="clap-btn">
+                <span>⚡</span>
+                <span id="clapBtnLabel" data-i18n="clap_btn">TEST PALMADA</span>
+              </button>
+              <div id="clapReadout" class="clap-readout" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="featured-body">
+            <div class="featured-tag-row">
+              <span class="featured-kicker" data-i18n="featured_kicker">LANZAMIENTO DESTACADO</span>
+              <span class="badge-pill violet" data-i18n="featured_badge">iOS Activa · Android en Beta</span>
+            </div>
+            <div class="featured-title-row">
+              <img class="featured-app-icon" src="assets/icons/myroomsound.jpg" alt="MyRoomSound icon">
+              <h2 style="margin-bottom: 0;">MyRoomSound: Echo &amp; Acoustics</h2>
+            </div>
+            <p data-i18n="featured_desc">
+              Mide el eco (RT60), flutter echo y ruido de fondo de tu habitación en 15 segundos con 3 palmadas. Compara
+              Antes vs. Después y optimiza tu micrófono.
+            </p>
+            <div class="featured-metrics">
+              <span class="metric-chip">RT60 · 15s</span>
+              <span class="metric-chip">Flutter Echo</span>
+              <span class="metric-chip">Mic Placement</span>
+            </div>
+            <div class="store-btns">
+              <a class="store-btn primary-store"
+                href="https://apps.apple.com/us/app/myroomsound-echo-acoustics/id6852902692" target="_blank"
+                rel="noopener noreferrer">
+                <svg class="store-svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"
+                  aria-hidden="true">
+                  <path
+                    d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-1.15 1.85-1 2.96 1.07.08 2.16-.54 2.82-1.33z" />
+                </svg>
+                <span data-i18n="featured_ios">Descargar en App Store</span>
+              </a>
+              <span class="store-btn disabled-store">
+                <svg class="store-svg" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4"
+                    d="M3.61 1.81A1.5 1.5 0 0 0 3 3.04v17.92c0 .5.24.95.61 1.23l.09.07L13.79 12v-.23L3.7 1.74l-.09.07z" />
+                  <path fill="#34A853"
+                    d="M17.16 15.37l-3.37-3.37v-.23l3.37-3.37.08.05 3.99 2.27c1.14.65 1.14 1.71 0 2.36l-3.99 2.27-.08.02z" />
+                  <path fill="#FBBC05" d="M17.24 15.32L13.79 11.88 3.61 22.06c.38.4 1 .45 1.71.05l11.92-6.79z" />
+                  <path fill="#EA4335" d="M17.24 8.44L5.32 1.65c-.71-.4-1.33-.35-1.71.05l10.18 10.18 3.45-3.44z" />
+                </svg>
+                <span data-i18n="featured_android">Android · En pruebas (14 días)</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="telemetry-strip" aria-label="Local engine telemetry">
+            <div class="tel-group">
+              <span class="tel-item"><i class="tel-dot"></i><span data-i18n="tel_cloud">NUBE: 0 BYTES</span></span>
+              <span class="tel-item" id="telFps">60 FPS</span>
+              <span class="tel-item" id="telSample">RAM READY</span>
+            </div>
+            <span class="tel-clock" id="telClock">CLK 1.0X</span>
+          </div>
+        </aside>
+      </div>
     </section>
 
-    <footer class="footer">
-        <p>&copy; 2026 techonotech. Todos los derechos reservados.</p>
-        <p style="margin-top: 8px;">
-            <a href="index.html">Inicio</a> &bull;
-            <a href="privacy.html">Política de Privacidad</a> &bull;
-            <a href="terms.html">Términos de Servicio</a> &bull;
-            <a href="app-ads.txt">app-ads.txt</a>
-        </p>
-    </footer>
-</div>
+    <!-- 01 / Catalog -->
+    <section class="section" id="apps">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-i18n="cat_title">Aplicaciones</h2>
+            <p class="section-desc" data-i18n="cat_desc">
+              Descarga directa para iPhone y Android, o copia el enlace inteligente para compartir en redes sociales.
+            </p>
+          </div>
 
+          <div class="filter-bar" role="tablist" aria-label="App categories">
+            <button type="button" class="filter-btn active" data-filter="all" data-i18n="f_all">Todas (8)</button>
+            <button type="button" class="filter-btn" data-filter="audio" data-i18n="f_audio">Audio y Acústica</button>
+            <button type="button" class="filter-btn" data-filter="utility" data-i18n="f_utility">IA y
+              Utilidades</button>
+            <button type="button" class="filter-btn" data-filter="game" data-i18n="f_game">Juegos</button>
+          </div>
+        </div>
+
+        <div class="apps-grid" id="appsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 02 / Interactive Web Audio Lab (SEO Magnets) -->
+    <section class="section" id="lab">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-i18n="lab_title">Laboratorio interactivo</h2>
+            <p class="section-desc" data-i18n="lab_desc">
+              Mini-herramientas reales basadas en Web Audio API y acústica de salas. Úsalas gratis aquí o descarga la
+              app completa con DSP avanzado.
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <!-- Tool 1: Speaker Resonant Tone -->
+          <div class="tool-panel hw-module">
+            <div class="tool-header">
+              <div>
+                <div class="tool-kicker orange" data-i18n="t1_kicker">TEST ALTAVOZ · RESONIX</div>
+                <h3 data-i18n="t1_title">Generador de onda 165 Hz</h3>
+              </div>
+              <div class="lab-vu" id="speakerVu" aria-hidden="true">
+                <i class="led-bar"></i><i class="led-bar"></i><i class="led-bar"></i><i class="led-bar"></i>
+                <i class="led-bar"></i><i class="led-bar"></i><i class="led-bar"></i><i class="led-bar"></i>
+                <i class="led-bar warn"></i><i class="led-bar warn"></i><i class="led-bar peak"></i><i
+                  class="led-bar peak"></i>
+              </div>
+            </div>
+            <p class="tool-sub" data-i18n="t1_sub">
+              Emite una frecuencia resonante limpia para comprobar la vibración del altavoz antes de iniciar un ciclo
+              completo de limpieza.
+            </p>
+            <div class="knob-stage">
+              <div class="rotary-knob orange" id="speakerKnob" role="slider" tabindex="0"
+                aria-label="Speaker frequency knob">
+                <div class="knob-ring"></div>
+                <div class="knob-cap"><span class="knob-notch"></span></div>
+              </div>
+              <div class="knob-readout">
+                <div class="readout-val" style="color: var(--orange);"><span id="speakerFreqVal">165</span>
+                  <small>Hz</small>
+                </div>
+                <div class="readout-unit" data-i18n="knob_hint">ARRASTRA O GIRA EL DIAL</div>
+                <input id="speakerFreq" type="range" min="60" max="500" step="1" value="165"
+                  aria-label="Speaker tone frequency">
+              </div>
+            </div>
+            <div class="tool-btn-row">
+              <button type="button" id="speakerToggle" class="tool-trigger orange" data-state="idle">▶ Emitir tono de
+                prueba</button>
+            </div>
+            <p class="tool-note" data-i18n="t1_note">
+              Sube el volumen moderadamente. Para expulsión automática multi-etapa, usa Resonix.
+            </p>
+            <a href="go/resonix/" class="tool-cta-link" data-i18n="t1_cta">Abrir Resonix: Limpiar Altavoz →</a>
+          </div>
+
+          <!-- Tool 2: Tinnitus Frequency Finder -->
+          <div class="tool-panel hw-module">
+            <div class="tool-header">
+              <div>
+                <div class="tool-kicker violet" data-i18n="t2_kicker">TEST ACÚFENOS · CALMHZ</div>
+                <h3 data-i18n="t2_title">Localizador de frecuencia</h3>
+              </div>
+              <div class="lab-vu violet-vu" id="tinnitusVu" aria-hidden="true">
+                <i class="led-bar"></i><i class="led-bar"></i><i class="led-bar"></i><i class="led-bar"></i>
+                <i class="led-bar"></i><i class="led-bar"></i><i class="led-bar"></i><i class="led-bar"></i>
+                <i class="led-bar warn"></i><i class="led-bar warn"></i><i class="led-bar peak"></i><i
+                  class="led-bar peak"></i>
+              </div>
+            </div>
+            <p class="tool-sub" data-i18n="t2_sub">
+              Desliza suavemente hasta aproximarte al tono de tu pitido. Volumen limitado por seguridad auditiva.
+            </p>
+            <div class="knob-stage">
+              <div class="rotary-knob violet" id="tinnitusKnob" role="slider" tabindex="0"
+                aria-label="Tinnitus frequency knob">
+                <div class="knob-ring"></div>
+                <div class="knob-cap"><span class="knob-notch"></span></div>
+              </div>
+              <div class="knob-readout">
+                <div class="readout-val" id="tinnitusFreqVal" style="color: var(--violet-bright);">4.00 kHz</div>
+                <div class="readout-unit" data-i18n="knob_hint">ARRASTRA O GIRA EL DIAL</div>
+                <input id="tinnitusFreq" class="violet-range" type="range" min="250" max="12000" step="25" value="4000"
+                  aria-label="Tinnitus frequency matcher">
+              </div>
+            </div>
+            <div class="tool-btn-row">
+              <button type="button" id="tinnitusToggle" class="tool-trigger violet" data-state="idle">▶ Probar
+                frecuencia</button>
+            </div>
+            <p class="tool-note" data-i18n="t2_note">
+              Solo orientativo. CalmHz aplica filtro Notch -28 dB y paisajes offline sobre tu frecuencia.
+            </p>
+            <a href="go/calmhz/" class="tool-cta-link" data-i18n="t2_cta">Abrir CalmHz: Tinnitus Relief →</a>
+          </div>
+
+          <!-- Tool 3: Room Echo RT60 Quick Estimator -->
+          <div class="tool-panel hw-module">
+            <div class="tool-header">
+              <div>
+                <div class="tool-kicker orange" data-i18n="t3_kicker">ACÚSTICA DE SALAS · MYROOMSOUND</div>
+                <h3 data-i18n="t3_title">Estimador rápido de eco (RT60)</h3>
+              </div>
+              <span id="rt60Badge" class="rt60-badge">Eco moderado</span>
+            </div>
+            <p class="tool-sub" data-i18n="t3_sub">
+              Calcula la reverberación teórica de tu habitación según tamaño y mobiliario.
+            </p>
+            <div class="knob-stage">
+              <div class="rotary-knob orange" id="roomAreaKnob" role="slider" tabindex="0" aria-label="Room area knob">
+                <div class="knob-ring"></div>
+                <div class="knob-cap"><span class="knob-notch"></span></div>
+              </div>
+              <div class="knob-readout">
+                <div class="readout-val" id="rt60Val">0.58 s</div>
+                <div class="readout-unit"><span data-i18n="t3_area">Superficie de la sala</span>: <strong
+                    id="roomAreaVal" style="color:var(--ink-primary);">16 m²</strong></div>
+                <input id="roomArea" type="range" min="6" max="50" step="1" value="16" aria-label="Room floor area">
+              </div>
+            </div>
+            <div class="control-group">
+              <div class="control-label">
+                <span data-i18n="t3_surface">Tipo de habitación</span>
+              </div>
+              <select id="roomSurface" class="studio-select" aria-label="Room surface type">
+                <option value="0.08" data-i18n="t3_opt1">Vacía / paredes lisas y cristal</option>
+                <option value="0.18" selected data-i18n="t3_opt2">Dormitorio / despacho estándar</option>
+                <option value="0.30" data-i18n="t3_opt3">Con cortinas, alfombra y sofá</option>
+                <option value="0.48" data-i18n="t3_opt4">Tratada con paneles acústicos</option>
+              </select>
+            </div>
+            <p class="tool-note" data-i18n="t3_note">
+              Estimación teórica (Sabine). Mide tu habitación real en 15s con 3 palmadas en MyRoomSound.
+            </p>
+            <a href="go/myroomsound/" class="tool-cta-link" data-i18n="t3_cta">Medir mi sala real con MyRoomSound →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Local-First Privacy Architecture -->
+    <section class="section" id="privacy">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-i18n="priv_title">Privacidad sin letra pequeña</h2>
+            <p class="section-desc" data-i18n="priv_desc">
+              El micrófono y tus datos de bienestar auditivo son sensibles. Por eso nuestro motor DSP se ejecuta
+              íntegramente en tu teléfono.
+            </p>
+          </div>
+        </div>
+
+        <div class="principles-grid">
+          <div class="principle-card">
+            <h3 data-i18n="p1_t">Procesamiento en RAM</h3>
+            <p data-i18n="p1_d">MyRoomSound, Pitch Flow y Polygraph AI analizan el audio en memoria volátil sin grabar
+              ni subir archivos.</p>
+          </div>
+          <div class="principle-card">
+            <h3 data-i18n="p2_t">100% Offline en CalmHz</h3>
+            <p data-i18n="p2_d">Tus frecuencias calibradas, mezclas y diario de bienestar viven únicamente en tu
+              dispositivo.</p>
+          </div>
+          <div class="principle-card">
+            <h3 data-i18n="p3_t">Sin cuentas obligatorias</h3>
+            <p data-i18n="p3_d">Abre la app y úsala en el primer segundo. Ni correos, ni contraseñas, ni perfiles
+              ocultos.</p>
+          </div>
+          <div class="principle-card">
+            <h3 data-i18n="p4_t">Transparencia verificada</h3>
+            <p data-i18n="p4_d">Pagos gestionados exclusivamente por Apple y Google Play, con políticas públicas ES/EN.
+            </p>
+          </div>
+        </div>
+
+        <div class="legal-bar">
+          <span style="font-size: 0.9rem; font-weight: 600;" data-i18n="legal_title">Documentación legal y cumplimiento
+            de tiendas</span>
+          <div class="legal-links">
+            <a class="legal-pill" href="privacy.html" data-i18n="legal_privacy">Privacidad General (ES/EN)</a>
+            <a class="legal-pill" href="privacy-myroomsound.html" data-i18n="legal_mrs">Privacidad MyRoomSound</a>
+            <a class="legal-pill" href="terms.html" data-i18n="legal_terms">Términos de Servicio</a>
+            <a class="legal-pill" href="app-ads.txt" data-i18n="legal_ads">app-ads.txt</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="brand-mark">
+        <img class="brand-logo brand-logo-sm" src="assets/logo-nav.jpg" alt="techonotech logo" width="28" height="28">
+        <span class="brand-word">techono<span>tech</span></span>
+      </div>
+      <div class="footer-meta">
+        <span data-i18n="footer_contact">Soporte oficial:</span>
+        <a href="mailto:techonotechpodcast@gmail.com">techonotechpodcast@gmail.com</a>
+        &nbsp;·&nbsp;
+        <a href="links/">Link Hub</a>
+        &nbsp;·&nbsp;
+        <span>© 2026–2027 techonotech</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Ctrl+K Command Palette Modal -->
+  <div class="cmd-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmd-modal">
+      <div class="cmd-head">
+        <span class="cmd-prompt">&gt;_</span>
+        <input id="cmdInput" class="cmd-input" type="text" autocomplete="off"
+          placeholder="Buscar app, copiar Smart Link o comando...">
+        <span class="cmd-esc">ESC</span>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+      <div class="cmd-foot">
+        <span>↑↓ NAV · ↵ RUN</span>
+        <span>TECHONOTECH // SILICON CMD</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/i18n.js"></script>
+  <script src="assets/apps-data.js"></script>
+  <script src="assets/silicon-field.js"></script>
+  <script src="assets/audio-lab.js"></script>
+  <script src="assets/main.js"></script>
 </body>
+
 </html>

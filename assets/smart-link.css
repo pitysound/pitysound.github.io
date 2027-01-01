@@ -1,0 +1,179 @@
+/* ==========================================================================
+   techonotech — Smart Link Page Styles (Onyx + Orange + Violet)
+   ========================================================================== */
+:root {
+  --bg: #08080a;
+  --panel: #101015;
+  --border: rgba(255, 255, 255, 0.11);
+  --ink: #f4f4f6;
+  --muted: #9b9ba8;
+  --orange: #ff6a00;
+  --violet: #8b5cf6;
+  --accent: #ff6a00;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+.edge-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--orange), var(--violet), transparent);
+}
+.smart-card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.icon-wrap {
+  width: 58px; height: 58px; flex-shrink: 0;
+  border-radius: 14px;
+  background: #08080b;
+  border: 1px solid var(--border);
+  display: grid; place-items: center;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  color: var(--accent);
+}
+.brand-mini {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.tagline {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.desc {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.status-box {
+  font-size: 0.82rem;
+  color: var(--ink);
+  background: rgba(255,255,255,0.035);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin-bottom: 20px;
+}
+.actions-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  align-items: center;
+}
+.buttons-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.btn-store {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-align: center;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: var(--ink);
+  background: #1b1b24;
+  border: 1px solid rgba(255,255,255,0.16);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.btn-store:hover { transform: translateY(-1px); filter: brightness(1.08); }
+.btn-store.primary {
+  background: #f4f4f6;
+  color: #09090b;
+  border-color: #f4f4f6;
+}
+.btn-store.play {
+  background: rgba(139, 92, 246, 0.18);
+  border-color: rgba(139, 92, 246, 0.5);
+  color: #f3efff;
+}
+.btn-store.play:hover {
+  background: rgba(139, 92, 246, 0.3);
+  border-color: #a78bfa;
+}
+.btn-store.beta {
+  background: rgba(255, 106, 0, 0.12);
+  border: 1px dashed rgba(255, 106, 0, 0.45);
+  color: var(--orange);
+  cursor: default;
+}
+.btn-back {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+.btn-back:hover { color: var(--ink); }
+.qr-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 10px;
+  background: #0a0a0e;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.qr-col img { border-radius: 6px; display: block; }
+.qr-col span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.67rem;
+  color: var(--muted);
+}
+.card-foot {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.card-foot a { color: var(--muted); text-decoration: none; }
+.card-foot a:hover { color: var(--ink); }
+@media (max-width: 520px) {
+  .actions-grid { grid-template-columns: 1fr; }
+  .qr-col { display: none; }
+}
