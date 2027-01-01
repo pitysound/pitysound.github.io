@@ -283,37 +283,62 @@
     draw();
   }
 
-  /* ---------- Hardware Header Controls: SFX + MIC LIVE ---------- */
+  /* ---------- Hardware Header & Mobile Drawer Controls: SFX + MIC LIVE ---------- */
   const sfxBtn = document.getElementById('sfxToggleBtn');
-  if (sfxBtn && ENG) {
-    sfxBtn.addEventListener('click', () => {
-      const next = !ENG.isSfxEnabled();
-      ENG.setSfx(next);
-      sfxBtn.classList.toggle('active', next);
-      sfxBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
-      showToast(next ? I18N.t('toast_sfx_on', currentLang) : I18N.t('toast_sfx_off', currentLang));
+  const mobileSfxBtn = document.getElementById('mobileSfxBtn');
+  const micBtn = document.getElementById('micLiveBtn');
+  const mobileMicBtn = document.getElementById('mobileMicBtn');
+  const mobileCmdBtn = document.getElementById('mobileCmdBtn');
+
+  function handleSfxToggle() {
+    if (!ENG) return;
+    const next = !ENG.isSfxEnabled();
+    ENG.setSfx(next);
+    [sfxBtn, mobileSfxBtn].forEach((b) => {
+      if (b) {
+        b.classList.toggle('active', next);
+        b.setAttribute('aria-pressed', next ? 'true' : 'false');
+      }
     });
+    showToast(next ? I18N.t('toast_sfx_on', currentLang) : I18N.t('toast_sfx_off', currentLang));
   }
 
-  const micBtn = document.getElementById('micLiveBtn');
-  if (micBtn && ENG) {
-    micBtn.addEventListener('click', async () => {
-      if (ENG.isMicActive()) {
-        ENG.stopMic();
-        micBtn.classList.remove('live');
-        micBtn.setAttribute('aria-pressed', 'false');
-        showToast(I18N.t('toast_mic_off', currentLang));
-        return;
-      }
-      const ok = await ENG.toggleMic();
-      if (ok) {
-        micBtn.classList.add('live');
-        micBtn.setAttribute('aria-pressed', 'true');
-        ENG.triggerBurst(null, null, true);
-        showToast(I18N.t('toast_mic_on', currentLang));
-      } else {
-        showToast(I18N.t('toast_mic_denied', currentLang));
-      }
+  async function handleMicToggle() {
+    if (!ENG) return;
+    if (ENG.isMicActive()) {
+      ENG.stopMic();
+      [micBtn, mobileMicBtn].forEach((b) => {
+        if (b) {
+          b.classList.remove('live');
+          b.setAttribute('aria-pressed', 'false');
+        }
+      });
+      showToast(I18N.t('toast_mic_off', currentLang));
+      return;
+    }
+    const ok = await ENG.toggleMic();
+    if (ok) {
+      [micBtn, mobileMicBtn].forEach((b) => {
+        if (b) {
+          b.classList.add('live');
+          b.setAttribute('aria-pressed', 'true');
+        }
+      });
+      ENG.triggerBurst(null, null, true);
+      showToast(I18N.t('toast_mic_on', currentLang));
+    } else {
+      showToast(I18N.t('toast_mic_denied', currentLang));
+    }
+  }
+
+  if (sfxBtn) sfxBtn.addEventListener('click', handleSfxToggle);
+  if (mobileSfxBtn) mobileSfxBtn.addEventListener('click', handleSfxToggle);
+  if (micBtn) micBtn.addEventListener('click', handleMicToggle);
+  if (mobileMicBtn) mobileMicBtn.addEventListener('click', handleMicToggle);
+  if (mobileCmdBtn) {
+    mobileCmdBtn.addEventListener('click', () => {
+      if (mobileDrawer) mobileDrawer.classList.remove('open');
+      openCmd();
     });
   }
 

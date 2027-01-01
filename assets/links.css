@@ -320,3 +320,27 @@ body {
 .lang-option.active .lang-opt-code {
   color: #ff6a00;
 }
+
+/* Ultra-narrow foldables (280px - 360px cover screens) & notch safe areas */
+body {
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+
+@media (max-width: 360px) {
+  .bio-card {
+    padding: 11px 12px;
+    gap: 10px;
+  }
+  .bio-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .bio-title {
+    font-size: 1.1rem;
+  }
+  .bio-cta {
+    padding: 6px 8px;
+    font-size: 0.66rem;
+  }
+}

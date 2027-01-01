@@ -177,3 +177,19 @@ h1 {
   .actions-grid { grid-template-columns: 1fr; }
   .qr-col { display: none; }
 }
+
+@media (max-width: 360px) {
+  .smart-card {
+    padding: 18px 15px;
+  }
+  .card-top {
+    gap: 12px;
+  }
+  .icon-wrap {
+    width: 46px;
+    height: 46px;
+  }
+  h1 {
+    font-size: 1.25rem;
+  }
+}
