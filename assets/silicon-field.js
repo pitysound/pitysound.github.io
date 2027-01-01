@@ -15,6 +15,7 @@
   let floatTimeData = null;
   let micStream = null;
   let micSource = null;
+  let micPreamp = null;
   let micActive = false;
   let sfxEnabled = false;
   let externalOscActive = false;
@@ -156,8 +157,18 @@
       return { ok: false, error: lastMicError };
     }
     try {
-      /* Request microphone with simple universal constraint first (most reliable across iOS/Android/Windows) */
-      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      /* CRITICAL: Disable browser noiseSuppression & echoCancellation — Chrome's WebRTC NS actively erases hand claps while keeping voice! */
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: false,
+            noiseSuppression: false,
+            autoGainControl: false
+          }
+        });
+      } catch (_) {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      }
       const track = micStream.getAudioTracks && micStream.getAudioTracks()[0];
       if (!track || track.readyState !== 'live') {
         lastMicError = 'NotFoundError';
@@ -179,8 +190,12 @@
         silentAudioEl.play().catch(() => {});
       } catch (_) {}
 
+      /* +11 dB clean digital preamp into analyser (inaudible because sink is -100 dB) so laptop & headset mics detect light claps easily */
       micSource = ctx.createMediaStreamSource(micStream);
-      micSource.connect(an);
+      micPreamp = ctx.createGain();
+      micPreamp.gain.value = 3.6;
+      micSource.connect(micPreamp);
+      micPreamp.connect(an);
       micActive = true;
       playSfx('toggle_on');
       return { ok: true, label: track.label || 'Mic' };
@@ -194,6 +209,7 @@
   function stopMic() {
     try {
       if (micSource) micSource.disconnect();
+      if (micPreamp) micPreamp.disconnect();
       if (micStream) micStream.getTracks().forEach((t) => t.stop());
       if (silentAudioEl) {
         silentAudioEl.pause();
@@ -201,6 +217,7 @@
       }
     } catch (_) {}
     micSource = null;
+    micPreamp = null;
     micStream = null;
     silentAudioEl = null;
     micActive = false;
@@ -276,11 +293,12 @@
         clapFloor = Math.max(0.004, clapFloor * 0.75 + rms * 0.25);
       } else {
         clapFloor = Math.max(0.003, clapFloor * 0.94 + rms * 0.06);
-        const threshold = Math.max(0.035, clapFloor * 3.0);
-        if (peakSample > threshold && (peakSample - prevRawPeak > 0.02 || peakSample > 0.11)) {
+        const threshold = Math.max(0.055, clapFloor * 2.8);
+        if (peakSample > threshold && (peakSample - prevRawPeak > 0.03 || peakSample > 0.16)) {
           clapState = 'measuring';
           clapPeakTime = nowMs;
-          clapPeakDb = Math.max(-45, Math.min(0, Math.round(20 * Math.log10(Math.max(0.0005, peakSample)))));
+          const unboostedPeak = Math.min(1, peakSample / 2.2);
+          clapPeakDb = Math.max(-42, Math.min(0, Math.round(20 * Math.log10(Math.max(0.0005, unboostedPeak)))));
           clapCurve = [1.0];
           triggerPcbBurst(null, null, true);
           triggerPcbBurst(null, null, true);
