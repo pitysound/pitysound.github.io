@@ -285,16 +285,29 @@
       liveReadout.classList.add('visible');
     }
 
-    /* Clap Impulse Test measurement state machine */
+    /* Clap Impulse Test measurement state machine (asymmetric noise floor + crest-factor impulse detector) */
     const nowMs = performance.now();
     if (clapState === 'armed') {
-      /* 260ms warmup after click/tap so button noise doesn't false-trigger */
-      if (nowMs - clapArmedAt < 260) {
-        clapFloor = Math.max(0.004, clapFloor * 0.75 + rms * 0.25);
+      /* 180ms warmup so mouse-click / tap doesn't false-trigger */
+      if (nowMs - clapArmedAt < 180) {
+        clapFloor = Math.min(0.03, Math.max(0.001, clapFloor * 0.7 + rms * 0.3));
       } else {
-        clapFloor = Math.max(0.003, clapFloor * 0.94 + rms * 0.06);
-        const threshold = Math.max(0.055, clapFloor * 2.8);
-        if (peakSample > threshold && (peakSample - prevRawPeak > 0.03 || peakSample > 0.16)) {
+        /* Asymmetric floor tracker: drops fast in quiet moments, rises very slowly so voice/clicks never poison threshold */
+        if (rms < clapFloor) {
+          clapFloor = clapFloor * 0.8 + rms * 0.2;
+        } else {
+          clapFloor = Math.min(0.04, clapFloor * 0.992 + rms * 0.008);
+        }
+        const safeFloor = Math.max(0.002, clapFloor);
+        const crestFactor = peakSample / Math.max(0.001, rms);
+        const ratioToFloor = peakSample / safeFloor;
+        const delta = peakSample - prevRawPeak;
+
+        /* Fires reliably on hand claps, finger snaps, or sharp impulses even on quiet headset/laptop mics */
+        const isSharpClap = peakSample > Math.max(0.018, safeFloor * 2.4) && (delta > 0.012 || crestFactor > 2.2);
+        const isStrongSpike = peakSample > Math.max(0.06, safeFloor * 3.5) || ratioToFloor > 5.0;
+
+        if (isSharpClap || isStrongSpike) {
           clapState = 'measuring';
           clapPeakTime = nowMs;
           const unboostedPeak = Math.min(1, peakSample / 2.2);
@@ -306,10 +319,10 @@
       }
     } else if (clapState === 'measuring') {
       const elapsed = (nowMs - clapPeakTime) / 1000;
-      const normAmp = Math.min(1, Math.max(rms * 6.0, peakSample * 1.5));
+      const normAmp = Math.min(1, Math.max(rms * 6.5, peakSample * 1.6));
       clapCurve.push(normAmp);
-      const quietEnough = rms < Math.max(0.008, clapFloor * 1.8) && elapsed > 0.22;
-      if (quietEnough || elapsed >= 1.5) {
+      const quietEnough = rms < Math.max(0.006, clapFloor * 1.7) && elapsed > 0.22;
+      if (quietEnough || elapsed >= 1.45) {
         const decaySec = Math.max(0.24, Math.min(1.85, elapsed * 1.15));
         clapResult = {
           peakDb: clapPeakDb,
@@ -317,7 +330,7 @@
           curve: clapCurve.slice(0, 72)
         };
         clapState = 'result';
-        clapResultUntil = nowMs + 7500;
+        clapResultUntil = nowMs + 8000;
         window.dispatchEvent(new CustomEvent('techonotech:clap', { detail: clapResult }));
       }
     } else if (clapState === 'result' && nowMs > clapResultUntil) {
