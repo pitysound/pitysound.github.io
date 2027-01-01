@@ -378,16 +378,17 @@
       }
     });
     clapBtn.classList.add('armed');
-    if (clapBtnLabel) clapBtnLabel.textContent = I18N.t('clap_armed', currentLang);
-    if (clapReadout) {
-      clapReadout.textContent = 'MIC · -- dB';
-      clapReadout.classList.add('visible');
-    }
+    if (clapBtnLabel) clapBtnLabel.textContent = I18N.t('clap_calibrating', currentLang);
   }
 
   if (clapBtn) {
     clapBtn.addEventListener('click', runClapTest);
   }
+
+  window.addEventListener('techonotech:clap-armed', () => {
+    if (clapBtn) clapBtn.classList.add('armed');
+    if (clapBtnLabel) clapBtnLabel.textContent = I18N.t('clap_armed', currentLang);
+  });
 
   window.addEventListener('techonotech:clap', (e) => {
     const res = e.detail;
@@ -400,7 +401,11 @@
   });
 
   window.addEventListener('techonotech:clap-clear', () => {
-    if (clapReadout) clapReadout.classList.remove('visible');
+    if (clapBtn) clapBtn.classList.remove('armed');
+    if (clapBtnLabel) clapBtnLabel.textContent = I18N.t('clap_btn', currentLang);
+    if (clapReadout && (!ENG || !ENG.isMicActive())) {
+      clapReadout.classList.remove('visible');
+    }
   });
 
   /* ---------- Overclock Toggle Helper ---------- */

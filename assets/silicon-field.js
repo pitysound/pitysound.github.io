@@ -22,11 +22,12 @@
   let overclock = false;
 
   /* Clap Impulse Test state machine */
-  let clapState = 'idle'; // idle | armed | measuring | result
-  let clapArmedAt = 0;
+  let clapState = 'idle'; // idle | calibrating | armed | measuring | result
+  let clapPhaseStart = 0;
   let clapPeakTime = 0;
   let clapPeakDb = -60;
-  let clapFloor = 0.02;
+  let clapBaselinePeak = 0.02;
+  let clapBaselineRms = 0.01;
   let clapCurve = [];
   let clapResult = null;
   let clapResultUntil = 0;
@@ -190,14 +191,13 @@
         silentAudioEl.play().catch(() => {});
       } catch (_) {}
 
-      /* +11 dB clean digital preamp into analyser (inaudible because sink is -100 dB) so laptop & headset mics detect light claps easily */
+      /* Moderate +6 dB clean digital preamp (no clipping, no speaker SFX bleed) */
       micSource = ctx.createMediaStreamSource(micStream);
       micPreamp = ctx.createGain();
-      micPreamp.gain.value = 3.6;
+      micPreamp.gain.value = 2.0;
       micSource.connect(micPreamp);
       micPreamp.connect(an);
       micActive = true;
-      playSfx('toggle_on');
       return { ok: true, label: track.label || 'Mic' };
     } catch (err) {
       lastMicError = (err && err.name) || 'NotAllowedError';
@@ -222,9 +222,14 @@
     silentAudioEl = null;
     micActive = false;
     clapState = 'idle';
+    clapResult = null;
+    clapCurve = [];
     const liveReadout = document.getElementById('clapReadout');
-    if (liveReadout) liveReadout.classList.remove('visible');
-    playSfx('toggle_off');
+    if (liveReadout) {
+      liveReadout.textContent = '';
+      liveReadout.classList.remove('visible');
+    }
+    window.dispatchEvent(new CustomEvent('techonotech:clap-clear'));
   }
 
   /* ---------- Audio Telemetry Sampler ---------- */
@@ -279,67 +284,68 @@
     /* Always show live dB readout on oscilloscope while mic is active (unless frozen clap result is shown) */
     const liveReadout = document.getElementById('clapReadout');
     if (liveReadout && micActive && clapState !== 'result') {
-      liveReadout.textContent = clapState === 'armed'
-        ? `MIC · ${state.db} dB`
-        : `MIC LIVE · ${state.db} dB`;
+      if (clapState === 'calibrating') {
+        liveReadout.textContent = `CALIBRATING · ${state.db} dB`;
+      } else if (clapState === 'armed') {
+        liveReadout.textContent = `READY · ${state.db} dB`;
+      } else if (clapState === 'measuring') {
+        liveReadout.textContent = `MEASURING...`;
+      } else {
+        liveReadout.textContent = `MIC LIVE · ${state.db} dB`;
+      }
       liveReadout.classList.add('visible');
     }
 
-    /* Clap Impulse Test measurement state machine (asymmetric noise floor + crest-factor impulse detector) */
+    /* Clean 3-stage Clap Impulse Test: calibrating (600ms) -> armed -> measuring -> result */
     const nowMs = performance.now();
-    if (clapState === 'armed') {
-      /* 180ms warmup so mouse-click / tap doesn't false-trigger */
-      if (nowMs - clapArmedAt < 180) {
-        clapFloor = Math.min(0.03, Math.max(0.001, clapFloor * 0.7 + rms * 0.3));
-      } else {
-        /* Asymmetric floor tracker: drops fast in quiet moments, rises very slowly so voice/clicks never poison threshold */
-        if (rms < clapFloor) {
-          clapFloor = clapFloor * 0.8 + rms * 0.2;
-        } else {
-          clapFloor = Math.min(0.04, clapFloor * 0.992 + rms * 0.008);
-        }
-        const safeFloor = Math.max(0.002, clapFloor);
-        const crestFactor = peakSample / Math.max(0.001, rms);
-        const ratioToFloor = peakSample / safeFloor;
-        const delta = peakSample - prevRawPeak;
-
-        /* Fires reliably on hand claps, finger snaps, or sharp impulses even on quiet headset/laptop mics */
-        const isSharpClap = peakSample > Math.max(0.018, safeFloor * 2.4) && (delta > 0.012 || crestFactor > 2.2);
-        const isStrongSpike = peakSample > Math.max(0.06, safeFloor * 3.5) || ratioToFloor > 5.0;
-
-        if (isSharpClap || isStrongSpike) {
-          clapState = 'measuring';
-          clapPeakTime = nowMs;
-          const unboostedPeak = Math.min(1, peakSample / 2.2);
-          clapPeakDb = Math.max(-42, Math.min(0, Math.round(20 * Math.log10(Math.max(0.0005, unboostedPeak)))));
-          clapCurve = [1.0];
-          triggerPcbBurst(null, null, true);
-          triggerPcbBurst(null, null, true);
-        }
+    if (clapState === 'calibrating') {
+      const calElapsed = nowMs - clapPhaseStart;
+      /* Ignore first 150ms (mouse click / tap), then sample true room baseline for 450ms */
+      if (calElapsed >= 150) {
+        if (peakSample > clapBaselinePeak) clapBaselinePeak = peakSample;
+        clapBaselineRms = clapBaselineRms * 0.8 + rms * 0.2;
+      }
+      if (calElapsed >= 600) {
+        clapState = 'armed';
+        clapPhaseStart = nowMs;
+        window.dispatchEvent(new CustomEvent('techonotech:clap-armed'));
+      }
+    } else if (clapState === 'armed') {
+      /* Trigger ONLY when signal clearly exceeds calibrated room baseline (+8 dB above ambient peak) */
+      const triggerLevel = Math.max(0.05, Math.min(0.65, clapBaselinePeak * 2.4));
+      if (peakSample > triggerLevel && peakSample > prevRawPeak * 1.35) {
+        clapState = 'measuring';
+        clapPeakTime = nowMs;
+        const unboostedPeak = Math.min(1, peakSample / 2.0);
+        clapPeakDb = Math.max(-42, Math.min(0, Math.round(20 * Math.log10(Math.max(0.0005, unboostedPeak)))));
+        clapCurve = [1.0];
+        triggerPcbBurst(null, null, true);
+        triggerPcbBurst(null, null, true);
       }
     } else if (clapState === 'measuring') {
       const elapsed = (nowMs - clapPeakTime) / 1000;
-      const normAmp = Math.min(1, Math.max(rms * 6.5, peakSample * 1.6));
+      const normAmp = Math.min(1, Math.max(rms * 5.0, peakSample * 1.2));
       clapCurve.push(normAmp);
-      const quietEnough = rms < Math.max(0.006, clapFloor * 1.7) && elapsed > 0.22;
-      if (quietEnough || elapsed >= 1.45) {
-        const decaySec = Math.max(0.24, Math.min(1.85, elapsed * 1.15));
+      const quietThreshold = Math.max(0.008, clapBaselineRms * 1.9);
+      if ((rms < quietThreshold && elapsed > 0.22) || elapsed >= 1.35) {
+        const decaySec = Math.max(0.22, Math.min(1.8, elapsed * 1.12));
         clapResult = {
           peakDb: clapPeakDb,
           decaySec: Number(decaySec.toFixed(2)),
           curve: clapCurve.slice(0, 72)
         };
         clapState = 'result';
-        clapResultUntil = nowMs + 8000;
+        clapResultUntil = nowMs + 6500;
         window.dispatchEvent(new CustomEvent('techonotech:clap', { detail: clapResult }));
       }
     } else if (clapState === 'result' && nowMs > clapResultUntil) {
       clapState = 'idle';
+      clapResult = null;
       window.dispatchEvent(new CustomEvent('techonotech:clap-clear'));
     }
 
-    /* Ambient clap / transient impulse detector -> trigger PCB surge */
-    if (clapState !== 'armed' && peakSample > 0.16 && peakSample - prevRawPeak > 0.07) {
+    /* Ambient clap / transient impulse detector (idle mode only) */
+    if (clapState === 'idle' && peakSample > 0.24 && peakSample - prevRawPeak > 0.12) {
       triggerPcbBurst(null, null, true);
     }
     prevRawPeak = peakSample;
@@ -705,8 +711,10 @@
   requestAnimationFrame(renderFrame);
 
   async function armClapTest() {
-    if (clapState === 'armed') {
+    if (clapState === 'calibrating' || clapState === 'armed' || clapState === 'measuring') {
       clapState = 'idle';
+      clapResult = null;
+      clapCurve = [];
       return { ok: true, cancelled: true };
     }
     if (!micActive) {
@@ -715,12 +723,14 @@
     } else if (audioCtx && audioCtx.state !== 'running') {
       await audioCtx.resume();
     }
-    clapState = 'armed';
-    clapArmedAt = performance.now();
-    clapFloor = 0.006;
+    /* Start fresh 600ms room baseline calibration (zero stale results) */
+    clapState = 'calibrating';
+    clapPhaseStart = performance.now();
+    clapBaselinePeak = 0.015;
+    clapBaselineRms = 0.005;
     clapResult = null;
     clapCurve = [];
-    return { ok: true };
+    return { ok: true, calibrating: true };
   }
 
   window.TECHONOTECH_ENGINE = {
