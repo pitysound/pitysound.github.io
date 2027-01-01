@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self' mediastream: blob:; base-uri 'self'; form-action 'self';">
+    content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; media-src 'self' mediastream: blob:; base-uri 'self'; form-action 'self';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>techonotech — Audio Engineering, Acoustics & Local-First Mobile Apps</title>
   <meta name="description"
@@ -518,6 +518,8 @@
   <script src="assets/silicon-field.js?v=7"></script>
   <script src="assets/audio-lab.js?v=7"></script>
   <script src="assets/main.js?v=7"></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "05a25000e7a140b992ddf6ac6362567d"}'></script>
 </body>
 
 </html>

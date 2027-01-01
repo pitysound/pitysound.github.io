@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Aviso Legal, Privacidad Web y Cookies — techonotech</title>
   <meta name="description" content="Aviso Legal, Política de Privacidad Web y Política de Cookies de techonotech.com (RGPD / LSSI-CE). Cero cookies de rastreo, procesamiento 100% local y fuentes autoalojadas.">
@@ -163,7 +163,7 @@
         <p>Para servir este sitio de forma segura y estable (base jurídica: interés legítimo técnico, art. 6.1.f del RGPD), utilizamos únicamente:</p>
         <ul>
           <li><strong>GitHub Pages (GitHub, Inc.):</strong> alojamiento estático del sitio web y registros técnicos estándar de servidor necesarios para entregar las páginas y prevenir abusos.</li>
-          <li><strong>Cloudflare, Inc.:</strong> resolución DNS del dominio <code>techonotech.com</code>.</li>
+          <li><strong>Cloudflare, Inc. (DNS y Web Analytics sin cookies):</strong> resolución DNS del dominio <code>techonotech.com</code> y medición estadística agregada y anónima mediante <em>Cloudflare Web Analytics</em> (sin cookies, sin rastreo entre sitios y sin perfiles de usuario).</li>
           <li><strong>Códigos QR en Smart Links (<code>/go/...</code>):</strong> en ordenador, los enlaces de descarga muestran un código QR generado mediante petición de imagen a <code>api.qrserver.com</code> conteniendo únicamente la URL pública de la app.</li>
           <li><strong>Tiendas y redes sociales:</strong> al hacer clic en los enlaces hacia Apple App Store, Google Play, YouTube, TikTok o Instagram, pasas a plataformas de terceros regidas por sus propias políticas de privacidad.</li>
         </ul>
@@ -206,10 +206,12 @@
 
       <article class="legal-card violet">
         <h2>4. Infrastructure, GDPR Rights &amp; App Policies</h2>
-        <p>Static website delivery uses <strong>GitHub Pages</strong> and DNS resolution via <strong>Cloudflare</strong> (GDPR Art. 6(1)(f) legitimate interest in secure static hosting). Desktop Smart Link pages (<code>/go/...</code>) load a QR image containing only the public app URL via <code>api.qrserver.com</code>.</p>
+        <p>Static website delivery uses <strong>GitHub Pages</strong>, DNS resolution and privacy-first, cookieless aggregated traffic metrics use <strong>Cloudflare Web Analytics</strong> (GDPR Art. 6(1)(f) legitimate interest; zero cookies, zero cross-site tracking). Desktop Smart Link pages (<code>/go/...</code>) load a QR image containing only the public app URL via <code>api.qrserver.com</code>.</p>
         <p>For GDPR inquiries (access, deletion, support), email <a href="mailto:techonotechpodcast@gmail.com">techonotechpodcast@gmail.com</a>. Mobile app policies: <a href="privacy.html">App Privacy Policy</a> · <a href="privacy-myroomsound.html">MyRoomSound Privacy</a> · <a href="terms.html">Terms of Service</a>.</p>
       </article>
     </section>
   </main>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "05a25000e7a140b992ddf6ac6362567d"}'></script>
 </body>
 </html>
