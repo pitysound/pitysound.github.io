@@ -220,8 +220,9 @@
         /* Real-time FFT spectrum bars (Acoustic Violet) */
         const barCount = 36;
         const barW = w / barCount;
+        const binStep = Math.max(1, Math.floor((fftArr.length * 0.45) / barCount));
         for (let i = 0; i < barCount; i++) {
-          const val = fftArr[i * 2] / 255;
+          const val = fftArr[i * binStep] / 255;
           const bh = Math.max(2, val * (h * 0.72));
           ctx.fillStyle = `rgba(139, 92, 246, ${0.18 + val * 0.45})`;
           ctx.fillRect(i * barW + 2, h - bh, barW - 4, bh);
@@ -231,11 +232,13 @@
         ctx.beginPath();
         ctx.strokeStyle = '#ff6a00';
         ctx.lineWidth = 2.0;
-        for (let i = 0; i < timeArr.length; i++) {
+        const waveStep = Math.max(1, Math.floor(timeArr.length / 256));
+        let first = true;
+        for (let i = 0; i < timeArr.length; i += waveStep) {
           const x = (i / (timeArr.length - 1)) * w;
           const norm = (timeArr[i] - 128) / 128;
-          const y = h / 2 + norm * (h * 0.44);
-          if (i === 0) ctx.moveTo(x, y);
+          const y = h / 2 + norm * (h * 0.48);
+          if (first) { ctx.moveTo(x, y); first = false; }
           else ctx.lineTo(x, y);
         }
         ctx.stroke();
