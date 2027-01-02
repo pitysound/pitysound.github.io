@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self';">
+  <title>Guías de Audio, Acústica y Móviles | techonotech</title>
+  <meta name="description" content="Guías técnicas prácticas sobre acústica de habitaciones, limpieza de altavoces 165 Hz, afinación vocal y alivio sonoro sin suscripciones.">
+  <link rel="canonical" href="https://techonotech.com/guides/">
+  <link rel="icon" type="image/jpeg" href="/assets/logo-nav.jpg">
+  <link rel="stylesheet" href="/assets/fonts.css">
+  <style>
+    :root { --bg:#08080a; --elev:#101016; --ink:#f4f4f6; --muted:#9a9aa8; --orange:#ff6a00; --violet:#8b5cf6; --border:rgba(255,255,255,.1); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',system-ui,sans-serif; line-height:1.6; }
+    .bar { height:3px; background:linear-gradient(90deg,var(--orange),var(--violet)); }
+    .wrap { max-width:960px; margin:0 auto; padding:28px 20px 72px; }
+    nav { display:flex; justify-content:space-between; align-items:center; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:32px; }
+    nav a { color:var(--muted); text-decoration:none; font-family:'JetBrains Mono',monospace; font-size:.85rem; }
+    .brand { display:flex; align-items:center; gap:10px; color:var(--ink); font-weight:700; }
+    .brand img { width:28px; height:28px; border-radius:6px; }
+    h1 { font-family:'Space Grotesk',sans-serif; font-size:clamp(1.7rem,4vw,2.4rem); margin-bottom:10px; }
+    .sub { color:var(--muted); margin-bottom:28px; max-width:660px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:16px; }
+    .g-card { display:flex; flex-direction:column; gap:10px; padding:20px; border-radius:12px; background:var(--elev); border:1px solid var(--border); text-decoration:none; color:var(--ink); transition:border-color .15s; }
+    .g-card:hover { border-color:var(--orange); }
+    .badge { font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--orange); }
+    .g-card h2 { font-family:'Space Grotesk',sans-serif; font-size:1.05rem; line-height:1.3; }
+    .g-card p { color:var(--muted); font-size:.88rem; }
+  </style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="/"><img src="/assets/logo-nav.jpg" alt="techonotech"><span>techonotech</span></a>
+      <a href="/">← Volver al inicio</a>
+    </nav>
+    <h1>Guías Técnicas de Audio &amp; Móviles</h1>
+    <p class="sub">Soluciones directas y basadas en física real de audio para mejorar tu sonido, cuidar tu hardware y probar herramientas 100% locales.</p>
+    <div class="grid">
+      <a class="g-card" href="/guides/medir-quitar-eco-habitacion-podcast/">
+        <span class="badge">ES · MYROOMSOUND</span>
+        <h2>Cómo medir y quitar el eco de una habitación para grabar podcast (sin gastar 500 €)</h2>
+        <p>Aprende a medir el tiempo de reverberación RT60 y el flutter echo de tu sala en 15 segundos con 3 palmadas y descubre qué cambios reducen el eco al instante.</p>
+      </a>
+      <a class="g-card" href="/guides/sacar-agua-altavoz-movil-165hz/">
+        <span class="badge">ES · RESONIX</span>
+        <h2>Cómo sacar el agua del altavoz del móvil con sonido 165 Hz (y por qué NO usar arroz)</h2>
+        <p>Si tu móvil se ha mojado y el altavoz suena apagado, descubre por qué el arroz puede dañarlo y cómo una onda resonante calibrada de 165 Hz expulsa las gotas.</p>
+      </a>
+      <a class="g-card" href="/guides/alivio-acufenos-filtro-notch-frecuencia/">
+        <span class="badge">ES · CALMHZ</span>
+        <h2>Qué es el filtro Notch para acúfenos (tinnitus) y cómo calibrar tu frecuencia en Hz</h2>
+        <p>Guía clara sobre el emparejamiento de frecuencia (pitch matching) y el enmascaramiento sonoro con filtro Notch de -28 dB 100% offline para noches más tranquilas.</p>
+      </a>
+      <a class="g-card" href="/guides/como-saber-si-desafinas-cantar-afinador-vocal/">
+        <span class="badge">ES · PITCHFLOW</span>
+        <h2>Cómo saber si desafinas al cantar: guía práctica de afinación vocal en cents</h2>
+        <p>Por qué un afinador de guitarra no sirve bien para cantar y cómo entrenar tu estabilidad vocal en tiempo real midiendo desviaciones en cents.</p>
+      </a>
+      <a class="g-card" href="/guides/detector-mentiras-voz-ia-privacidad-ram/">
+        <span class="badge">ES · POLYGRAPH</span>
+        <h2>Cómo funciona un analizador de estrés vocal por IA en el móvil (100% en memoria RAM)</h2>
+        <p>Descubre qué mide el análisis de estrés vocal en tiempo real, por qué la mayoría de apps de polígrafo son falsas y cómo probar retos vocales sin grabar tu voz.</p>
+      </a>
+      <a class="g-card" href="/guides/mejores-juegos-roguelike-hordas-movil-60fps/">
+        <span class="badge">ES · VAMPTECH</span>
+        <h2>Juegos roguelike de supervivencia de hordas 3D para móvil a 60 FPS (sin pay-to-win)</h2>
+        <p>Qué hace adictivo a un buen roguelite tipo Vampire Survivors en móvil: fluidez a 60 FPS, sinergias tácticas de armas y partidas rápidas sin barras de energía.</p>
+      </a>
+      <a class="g-card" href="/guides/subir-volumen-ecualizador-android-graves/">
+        <span class="badge">ES · VOLUMEBOOSTER</span>
+        <h2>Cómo subir el volumen y mejorar graves en Android con ecualizador sin distorsionar</h2>
+        <p>Guía práctica para ganar claridad y pegada en auriculares o altavoz Android usando ecualización multibanda, virtualizador estéreo y límites seguros.</p>
+      </a>
+      <a class="g-card" href="/guides/escuchar-radio-fm-online-ecualizador-android/">
+        <span class="badge">ES · RADIONYX</span>
+        <h2>Cómo escuchar radio online HD en Android con ecualizador en vivo e interfaz oscura</h2>
+        <p>Mejora el sonido plano de las emisoras de radio por internet en Android usando un reproductor oscuro minimalista con ecualizador integrado en tiempo real.</p>
+      </a>
+      <a class="g-card" href="/guides/measure-fix-room-echo-podcast-guide/">
+        <span class="badge">EN · MYROOMSOUND</span>
+        <h2>How to Measure &amp; Fix Room Echo for Podcasts in 15 Seconds (No $500 Gear)</h2>
+        <p>Learn how RT60 decay and flutter echo ruin microphone recordings, how to run a 3-clap acoustic test on your phone, and 4 free fixes that work immediately.</p>
+      </a>
+      <a class="g-card" href="/guides/eject-water-from-phone-speaker-165hz/">
+        <span class="badge">EN · RESONIX</span>
+        <h2>How to Eject Water from a Phone Speaker Using 165 Hz Sound Waves (Skip the Rice)</h2>
+        <p>Dropped your phone in water and your speaker sounds muffled? Learn why rice fails and how a calibrated 165 Hz acoustic wave shakes trapped water droplets out.</p>
+      </a>
+    </div>
+  </div>
+  <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "05a25000e7a140b992ddf6ac6362567d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

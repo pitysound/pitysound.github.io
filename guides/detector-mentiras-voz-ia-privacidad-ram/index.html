@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self';">
+  <title>Cómo funciona un analizador de estrés vocal por IA en el móvil (100% en memoria RAM) | techonotech</title>
+  <meta name="description" content="Descubre qué mide el análisis de estrés vocal en tiempo real, por qué la mayoría de apps de polígrafo son falsas y cómo probar retos vocales sin grabar tu voz.">
+  <meta name="theme-color" content="#08080a">
+  <link rel="canonical" href="https://techonotech.com/guides/detector-mentiras-voz-ia-privacidad-ram/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cómo funciona un analizador de estrés vocal por IA en el móvil (100% en memoria RAM)">
+  <meta property="og:description" content="Descubre qué mide el análisis de estrés vocal en tiempo real, por qué la mayoría de apps de polígrafo son falsas y cómo probar retos vocales sin grabar tu voz.">
+  <meta property="og:url" content="https://techonotech.com/guides/detector-mentiras-voz-ia-privacidad-ram/">
+  <meta property="og:image" content="https://techonotech.com/assets/logo-techonotech.jpg">
+  <link rel="icon" type="image/jpeg" href="/assets/logo-nav.jpg">
+  <link rel="stylesheet" href="/assets/fonts.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cómo funciona un analizador de estrés vocal por IA en el móvil (100% en memoria RAM)", "description": "Descubre qué mide el análisis de estrés vocal en tiempo real, por qué la mayoría de apps de polígrafo son falsas y cómo probar retos vocales sin grabar tu voz.", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "inLanguage": "es", "author": {"@type": "Organization", "name": "techonotech", "url": "https://techonotech.com"}, "publisher": {"@type": "Organization", "name": "techonotech", "logo": {"@type": "ImageObject", "url": "https://techonotech.com/assets/logo-techonotech.jpg"}}, "mainEntityOfPage": "https://techonotech.com/guides/detector-mentiras-voz-ia-privacidad-ram/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Guarda o sube mis respuestas a internet?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todo el procesamiento se realiza en memoria RAM dentro de tu teléfono y se descarta al instante."}}, {"@type": "Question", "name": "¿Está disponible en iPhone y Android?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, puedes descargarla gratis tanto en App Store como en Google Play desde el enlace directo."}}]}</script>
+  <style>
+    :root { --bg:#08080a; --elev:#101016; --ink:#f4f4f6; --muted:#9a9aa8; --orange:#ff6a00; --violet:#8b5cf6; --border:rgba(255,255,255,.1); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',system-ui,sans-serif; line-height:1.7; }
+    .bar { height:3px; background:linear-gradient(90deg,var(--orange),var(--violet)); }
+    .wrap { max-width:780px; margin:0 auto; padding:28px 20px 72px; }
+    nav { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:24px; border-bottom:1px solid var(--border); margin-bottom:32px; }
+    nav a { color:var(--muted); text-decoration:none; font-size:.88rem; font-family:'JetBrains Mono',monospace; }
+    nav a:hover { color:var(--ink); }
+    .brand { display:flex; align-items:center; gap:10px; color:var(--ink); font-weight:700; }
+    .brand img { width:28px; height:28px; border-radius:6px; }
+    .kicker { font-family:'JetBrains Mono',monospace; font-size:.74rem; color:var(--orange); letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px; }
+    h1 { font-family:'Space Grotesk',sans-serif; font-size:clamp(1.7rem,4vw,2.45rem); line-height:1.15; letter-spacing:-.02em; margin-bottom:16px; }
+    .lead { font-size:1.08rem; color:#d2d2dc; margin-bottom:32px; }
+    .guide-sec { margin-bottom:28px; }
+    .guide-sec h2 { font-family:'Space Grotesk',sans-serif; font-size:1.25rem; color:var(--ink); margin-bottom:8px; }
+    .guide-sec p { color:var(--muted); }
+    .cta-box { margin:38px 0; padding:22px; border-radius:14px; background:var(--elev); border:1px solid rgba(255,106,0,.35); display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+    .cta-left { display:flex; align-items:center; gap:14px; }
+    .cta-left img { width:58px; height:58px; border-radius:14px; border:1px solid var(--border); }
+    .cta-tag { font-family:'JetBrains Mono',monospace; font-size:.68rem; color:var(--orange); letter-spacing:.06em; }
+    .cta-name { font-family:'Space Grotesk',sans-serif; font-size:1.1rem; font-weight:700; }
+    .cta-btn { display:inline-block; background:var(--orange); color:#08080a; font-weight:700; text-decoration:none; padding:11px 18px; border-radius:10px; font-size:.9rem; }
+    .cta-btn:hover { filter:brightness(1.1); }
+    .faq-wrap { margin-top:34px; padding-top:24px; border-top:1px solid var(--border); }
+    .faq-wrap h2 { font-family:'Space Grotesk',sans-serif; font-size:1.2rem; margin-bottom:14px; }
+    .faq-item { background:var(--elev); border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:10px; }
+    .faq-item summary { cursor:pointer; font-weight:600; color:var(--ink); }
+    .faq-item p { margin-top:8px; color:var(--muted); font-size:.94rem; }
+    footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); font-size:.8rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    footer a { color:var(--muted); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="/"><img src="/assets/logo-nav.jpg" alt="techonotech"><span>techonotech</span></a>
+      <a href="/guides/">← Todas las guías</a>
+    </nav>
+    <article>
+      <div class="kicker">TECHONOTECH // SEO GUIDE · 2027-01-02</div>
+      <h1>Análisis de estrés vocal por IA en tiempo real: diversión y privacidad sin grabar tu voz</h1>
+      <p class="lead">La mayoría de apps de detector de mentiras de las tiendas son bromas con un botón oculto en la pantalla. Analizar patrones reales de variación vocal en directo —sin guardar ni subir ningún audio— es un enfoque muy distinto.</p>
+      <section class="guide-sec">
+        <h2>1. Qué observa un gráfico de estrés vocal en directo</h2>
+        <p>Al responder preguntas rápidas en pareja o con amigos, la micro-tensión y los cambios bruscos de energía o estabilidad en la voz alteran la curva acústica en tiempo real.</p>
+      </section>
+      <section class="guide-sec">
+        <h2>2. Entretenimiento transparente, sin falsos botones</h2>
+        <p>Aunque ningún polígrafo de bolsillo sustituye a pruebas forenses, visualizar una gráfica vocal reactiva de verdad hace que los retos y fiestas sean muchísimo más divertidos y auténticos.</p>
+      </section>
+      <section class="guide-sec">
+        <h2>3. Procesamiento 100% en RAM: cero grabaciones, cero nube</h2>
+        <p>Polygraph AI: Lie Detector analiza la señal del micrófono únicamente en memoria volátil (RAM) en iPhone y Android, sin crear cuentas ni almacenar archivos de audio.</p>
+      </section>
+      <div class="cta-box">
+        <div class="cta-left">
+          <img src="/assets/icons/polygraph.png" alt="Polygraph AI: Lie Detector">
+          <div>
+            <div class="cta-tag">HERRAMIENTA RECOMENDADA · 100% EN LOCAL</div>
+            <div class="cta-name">Polygraph AI: Lie Detector</div>
+          </div>
+        </div>
+        <a class="cta-btn" href="/go/polygraph/">Probar app gratis →</a>
+      </div>
+      <section class="faq-wrap">
+        <h2>Preguntas frecuentes</h2>
+      <details class="faq-item"><summary>¿Guarda o sube mis respuestas a internet?</summary><p>No. Todo el procesamiento se realiza en memoria RAM dentro de tu teléfono y se descarta al instante.</p></details>
+      <details class="faq-item"><summary>¿Está disponible en iPhone y Android?</summary><p>Sí, puedes descargarla gratis tanto en App Store como en Google Play desde el enlace directo.</p></details>
+      </section>
+    </article>
+    <footer>
+      <span>© techonotech · Audio, Utilities &amp; Games</span>
+      <span><a href="/links/">Links</a> · <a href="/legal.html">Legal &amp; Privacy</a></span>
+    </footer>
+  </div>
+  <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "05a25000e7a140b992ddf6ac6362567d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

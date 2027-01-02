@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self';">
+  <title>Cómo medir y quitar el eco de una habitación para grabar podcast (sin gastar 500 €) | techonotech</title>
+  <meta name="description" content="Aprende a medir el tiempo de reverberación RT60 y el flutter echo de tu sala en 15 segundos con 3 palmadas y descubre qué cambios reducen el eco al instante.">
+  <meta name="theme-color" content="#08080a">
+  <link rel="canonical" href="https://techonotech.com/guides/medir-quitar-eco-habitacion-podcast/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cómo medir y quitar el eco de una habitación para grabar podcast (sin gastar 500 €)">
+  <meta property="og:description" content="Aprende a medir el tiempo de reverberación RT60 y el flutter echo de tu sala en 15 segundos con 3 palmadas y descubre qué cambios reducen el eco al instante.">
+  <meta property="og:url" content="https://techonotech.com/guides/medir-quitar-eco-habitacion-podcast/">
+  <meta property="og:image" content="https://techonotech.com/assets/logo-techonotech.jpg">
+  <link rel="icon" type="image/jpeg" href="/assets/logo-nav.jpg">
+  <link rel="stylesheet" href="/assets/fonts.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cómo medir y quitar el eco de una habitación para grabar podcast (sin gastar 500 €)", "description": "Aprende a medir el tiempo de reverberación RT60 y el flutter echo de tu sala en 15 segundos con 3 palmadas y descubre qué cambios reducen el eco al instante.", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "inLanguage": "es", "author": {"@type": "Organization", "name": "techonotech", "url": "https://techonotech.com"}, "publisher": {"@type": "Organization", "name": "techonotech", "logo": {"@type": "ImageObject", "url": "https://techonotech.com/assets/logo-techonotech.jpg"}}, "mainEntityOfPage": "https://techonotech.com/guides/medir-quitar-eco-habitacion-podcast/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Sirven los paneles de espuma fina para quitar el eco grave?", "acceptedAnswer": {"@type": "Answer", "text": "La espuma fina absorbe agudos pero apenas frena rebotes medios o graves. Medir primero tu sala te permite actuar justo donde más rebota el sonido."}}, {"@type": "Question", "name": "¿Qué puntuación RT60 es buena para un podcast?", "acceptedAnswer": {"@type": "Answer", "text": "Entre 0,25 y 0,45 segundos se considera un cuarto seco y nítido para voz hablada y vídeos de YouTube."}}]}</script>
+  <style>
+    :root { --bg:#08080a; --elev:#101016; --ink:#f4f4f6; --muted:#9a9aa8; --orange:#ff6a00; --violet:#8b5cf6; --border:rgba(255,255,255,.1); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',system-ui,sans-serif; line-height:1.7; }
+    .bar { height:3px; background:linear-gradient(90deg,var(--orange),var(--violet)); }
+    .wrap { max-width:780px; margin:0 auto; padding:28px 20px 72px; }
+    nav { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:24px; border-bottom:1px solid var(--border); margin-bottom:32px; }
+    nav a { color:var(--muted); text-decoration:none; font-size:.88rem; font-family:'JetBrains Mono',monospace; }
+    nav a:hover { color:var(--ink); }
+    .brand { display:flex; align-items:center; gap:10px; color:var(--ink); font-weight:700; }
+    .brand img { width:28px; height:28px; border-radius:6px; }
+    .kicker { font-family:'JetBrains Mono',monospace; font-size:.74rem; color:var(--orange); letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px; }
+    h1 { font-family:'Space Grotesk',sans-serif; font-size:clamp(1.7rem,4vw,2.45rem); line-height:1.15; letter-spacing:-.02em; margin-bottom:16px; }
+    .lead { font-size:1.08rem; color:#d2d2dc; margin-bottom:32px; }
+    .guide-sec { margin-bottom:28px; }
+    .guide-sec h2 { font-family:'Space Grotesk',sans-serif; font-size:1.25rem; color:var(--ink); margin-bottom:8px; }
+    .guide-sec p { color:var(--muted); }
+    .cta-box { margin:38px 0; padding:22px; border-radius:14px; background:var(--elev); border:1px solid rgba(255,106,0,.35); display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+    .cta-left { display:flex; align-items:center; gap:14px; }
+    .cta-left img { width:58px; height:58px; border-radius:14px; border:1px solid var(--border); }
+    .cta-tag { font-family:'JetBrains Mono',monospace; font-size:.68rem; color:var(--orange); letter-spacing:.06em; }
+    .cta-name { font-family:'Space Grotesk',sans-serif; font-size:1.1rem; font-weight:700; }
+    .cta-btn { display:inline-block; background:var(--orange); color:#08080a; font-weight:700; text-decoration:none; padding:11px 18px; border-radius:10px; font-size:.9rem; }
+    .cta-btn:hover { filter:brightness(1.1); }
+    .faq-wrap { margin-top:34px; padding-top:24px; border-top:1px solid var(--border); }
+    .faq-wrap h2 { font-family:'Space Grotesk',sans-serif; font-size:1.2rem; margin-bottom:14px; }
+    .faq-item { background:var(--elev); border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:10px; }
+    .faq-item summary { cursor:pointer; font-weight:600; color:var(--ink); }
+    .faq-item p { margin-top:8px; color:var(--muted); font-size:.94rem; }
+    footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); font-size:.8rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    footer a { color:var(--muted); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="/"><img src="/assets/logo-nav.jpg" alt="techonotech"><span>techonotech</span></a>
+      <a href="/guides/">← Todas las guías</a>
+    </nav>
+    <article>
+      <div class="kicker">TECHONOTECH // SEO GUIDE · 2027-01-02</div>
+      <h1>Cómo medir y quitar el eco de tu habitación antes de comprar paneles acústicos</h1>
+      <p class="lead">Muchos creadores compran un micrófono caro y siguen sonando a baño vacío. El problema rara vez es el micrófono: casi siempre son las primeras reflexiones y el tiempo de reverberación (RT60) de la sala.</p>
+      <section class="guide-sec">
+        <h2>1. Qué es el RT60 y por qué arruina tu voz en grabaciones</h2>
+        <p>El RT60 mide cuántos segundos tarda el sonido en caer 60 dB tras detenerse. Para voz hablada, podcast o streaming, el rango saludable suele situarse entre 0,25 s y 0,45 s. Por encima de 0,6 s tu voz pierde inteligibilidad y los algoritmos de cancelación de ruido empiezan a sonar metálicos.</p>
+      </section>
+      <section class="guide-sec">
+        <h2>2. La prueba de las 3 palmadas en 15 segundos</h2>
+        <p>Antes de pegar espuma barata en toda la pared, mide tu punto de partida desde la posición real de tu micrófono. Con tres palmadas secas puedes detectar tanto el decaimiento RT60 como el eco metálico (flutter echo) entre paredes paralelas desnudas.</p>
+      </section>
+      <section class="guide-sec">
+        <h2>3. Los 4 cambios gratuitos que más eco quitan en casa</h2>
+        <p>1) Acerca el micrófono a 12–15 cm de tu boca y baja la ganancia. 2) Coloca una alfombra gruesa bajo el escritorio para cortar el rebote suelo-techo. 3) Rompe la pared trasera con una estantería llena de libros o cortinas pesadas. 4) Evita pegar tu espalda a una esquina desnuda de cemento o cristal.</p>
+      </section>
+      <section class="guide-sec">
+        <h2>4. Mide el Antes vs. Después sin subir tu voz a la nube</h2>
+        <p>Con MyRoomSound: Echo &amp; Acoustics puedes medir tu puntuación acústica, RT60 y ruido de fondo en 15 segundos con procesamiento 100% local en la memoria RAM de tu teléfono, sin cuentas obligatorias y sin guardar grabaciones de tu voz.</p>
+      </section>
+      <div class="cta-box">
+        <div class="cta-left">
+          <img src="/assets/icons/myroomsound.jpg" alt="MyRoomSound: Echo &amp; Acoustics">
+          <div>
+            <div class="cta-tag">HERRAMIENTA RECOMENDADA · 100% EN LOCAL</div>
+            <div class="cta-name">MyRoomSound: Echo &amp; Acoustics</div>
+          </div>
+        </div>
+        <a class="cta-btn" href="/go/myroomsound/">Probar app gratis →</a>
+      </div>
+      <section class="faq-wrap">
+        <h2>Preguntas frecuentes</h2>
+      <details class="faq-item"><summary>¿Sirven los paneles de espuma fina para quitar el eco grave?</summary><p>La espuma fina absorbe agudos pero apenas frena rebotes medios o graves. Medir primero tu sala te permite actuar justo donde más rebota el sonido.</p></details>
+      <details class="faq-item"><summary>¿Qué puntuación RT60 es buena para un podcast?</summary><p>Entre 0,25 y 0,45 segundos se considera un cuarto seco y nítido para voz hablada y vídeos de YouTube.</p></details>
+      </section>
+    </article>
+    <footer>
+      <span>© techonotech · Audio, Utilities &amp; Games</span>
+      <span><a href="/links/">Links</a> · <a href="/legal.html">Legal &amp; Privacy</a></span>
+    </footer>
+  </div>
+  <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "05a25000e7a140b992ddf6ac6362567d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
