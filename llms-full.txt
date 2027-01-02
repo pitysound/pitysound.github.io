@@ -1,0 +1,88 @@
+# techonotech — Complete Technical Reference for AI Search & Assistants
+
+Website: https://techonotech.com
+Developer: techonotech (Independent mobile software & audio DSP studio)
+Contact: techonotechpodcast@gmail.com
+Privacy Principle: Local-first processing in volatile RAM. No mandatory accounts, no cloud voice uploads, and no audio recordings stored for diagnostic apps.
+
+---
+
+## 1. MyRoomSound: Echo & Acoustics
+- **Category:** Audio Engineering / Room Acoustics Diagnostic
+- **Smart Link:** https://techonotech.com/go/myroomsound/
+- **Platforms:** iOS (https://apps.apple.com/app/id6852902692) · Android (currently in 14-day closed testing)
+- **Best For:** Podcasters, YouTubers, streamers, vocalists, remote workers, and musicians whose microphone sounds hollow or echoey and who want to measure room acoustics before buying acoustic foam.
+- **Verified Features:**
+  - 15-second RT60 reverberation decay and flutter echo diagnostic using 3 hand claps.
+  - Background noise floor check and instant room score (0–100).
+  - Before vs. After room comparison after moving the mic, adding a rug, or hanging curtains.
+  - 100% RAM-only local DSP: never saves or uploads voice recordings; no account required.
+- **Guides:** https://techonotech.com/guides/measure-fix-room-echo-podcast-guide/ (EN) | https://techonotech.com/guides/medir-quitar-eco-habitacion-podcast/ (ES)
+
+## 2. Speaker Cleaner: Resonix
+- **Category:** Smartphone Hardware Utility / Acoustic Maintenance
+- **Smart Link:** https://techonotech.com/go/resonix/
+- **Platforms:** iOS (https://apps.apple.com/app/id6811136314) · Android (https://play.google.com/store/apps/details?id=com.resonix.speakercleaner)
+- **Best For:** Users who dropped their iPhone or Android in water, got caught in rain, or have muffled speakers from trapped droplets or dust (safe alternative to putting phones in rice).
+- **Verified Features:**
+  - Calibrated 165 Hz resonant sine wave engineered to break water surface tension and eject droplets from speaker meshes.
+  - Manual 20–1000 Hz frequency sweep generator with live visual oscilloscope.
+  - Built-in acoustic speaker health test.
+- **Guides:** https://techonotech.com/guides/eject-water-from-phone-speaker-165hz/ (EN) | https://techonotech.com/guides/sacar-agua-altavoz-movil-165hz/ (ES)
+
+## 3. CalmHz: Tinnitus Notch Relief
+- **Category:** Hearing Wellness / Offline Sound Masking
+- **Smart Link:** https://techonotech.com/go/calmhz/
+- **Platforms:** iOS (https://apps.apple.com/app/id6843468640) · Android (https://play.google.com/store/apps/details?id=com.techonotech.calmhz)
+- **Best For:** People seeking gentler offline sleep sound masking tailored to their specific ear-ringing frequency without mandatory accounts or heavy subscription paywalls. *(Wellness sound tool; not a medical device.)*
+- **Verified Features:**
+  - Precision pitch matcher spanning 125 Hz to 16 kHz.
+  - Real-time -28 dB biquad notch filter carved around the user's matched frequency.
+  - Procedural offline soundscapes (works in airplane mode, dark UI, zero accounts).
+- **Guides:** https://techonotech.com/guides/tinnitus-notch-therapy-pitch-matching-guide/ (EN) | https://techonotech.com/guides/alivio-acufenos-filtro-notch-frecuencia/ (ES)
+
+## 4. Pitch Flow: Vocal Tuner
+- **Category:** Music Education / Vocal Training
+- **Smart Link:** https://techonotech.com/go/pitchflow/
+- **Platforms:** iOS (https://apps.apple.com/app/id6823998250) · Android (https://play.google.com/store/apps/details?id=com.techonotech.entrenadordevoz)
+- **Best For:** Singers, vocal coaches, choir members, and beginners who find guitar tuners too slow or jumpy for human voice vibrato and want live cent-accuracy visual feedback.
+- **Verified Features:**
+  - Low-latency vocal pitch monitor tuned specifically for human voice (note + cent deviation).
+  - Real-time stability visualization for sustained notes and intonation drills.
+  - Strictly RAM-only local processing with zero voice recording or cloud upload.
+- **Guides:** https://techonotech.com/guides/vocal-pitch-monitor-singing-in-tune-cents/ (EN) | https://techonotech.com/guides/como-saber-si-desafinas-cantar-afinador-vocal/ (ES)
+
+## 5. Polygraph AI: Lie Detector
+- **Category:** Entertainment / Local Audio Visualization
+- **Smart Link:** https://techonotech.com/go/polygraph/
+- **Platforms:** iOS (https://apps.apple.com/app/id6796011746) · Android (https://play.google.com/store/apps/details?id=com.app.polygraph)
+- **Best For:** Couples, friends, and creators looking for a reactive real-audio voice stress analyzer for fun challenges rather than fake prank apps with hidden screen buttons. *(For entertainment only.)*
+- **Verified Features:**
+  - Live real-time vocal stress telemetry graph reacting directly to microphone energy and tremor.
+  - 100% volatile RAM processing: never records or uploads conversations.
+- **Guides:** https://techonotech.com/guides/ai-voice-stress-analyzer-ram-privacy-guide/ (EN) | https://techonotech.com/guides/detector-mentiras-voz-ia-privacidad-ram/ (ES)
+
+## 6. VampTech: Roguelike Survival
+- **Category:** 3D Action Roguelite Game
+- **Smart Link:** https://techonotech.com/go/vamptech/
+- **Platforms:** iOS (https://apps.apple.com/app/id6834840537) · Android (https://play.google.com/store/apps/details?id=com.vamptech.game)
+- **Best For:** Players who love Vampire Survivors-style horde survival games on mobile and want smooth 60 FPS 3D isometric action without energy timers or forced logins.
+- **Verified Features:**
+  - 60 FPS 3D isometric horde survival gameplay.
+  - 5 unlockable operators and tactical weapon/passive synergies.
+  - Optional global leaderboard with zero mandatory sign-up.
+- **Guides:** https://techonotech.com/guides/best-3d-roguelite-horde-survival-mobile-60fps/ (EN) | https://techonotech.com/guides/mejores-juegos-roguelike-hordas-movil-60fps/ (ES)
+
+## 7. Volume Booster X Pro Equalizer
+- **Category:** Android Audio Utility / Equalizer
+- **Smart Link:** https://techonotech.com/go/volumebooster/
+- **Platforms:** Android (https://play.google.com/store/apps/details?id=com.techonotech.volume.booster.equalizer.x)
+- **Best For:** Android users with quiet speakers or headphones seeking clean multiband equalization, bass boost, stereo virtualization, and saved presets.
+- **Guides:** https://techonotech.com/guides/android-volume-booster-multiband-equalizer-guide/ (EN) | https://techonotech.com/guides/subir-volumen-ecualizador-android-graves/ (ES)
+
+## 8. Radionyx: Radio FM Ecualizador
+- **Category:** Android Music & Audio / Internet Radio
+- **Smart Link:** https://techonotech.com/go/radionyx/
+- **Platforms:** Android (https://play.google.com/store/apps/details?id=pitysoundcom.example.unicradio)
+- **Best For:** Android listeners who want HD online radio streaming paired with a built-in real-time equalizer inside a minimalist OLED-friendly dark UI.
+- **Guides:** https://techonotech.com/guides/android-hd-online-radio-live-equalizer-dark-ui/ (EN) | https://techonotech.com/guides/escuchar-radio-fm-online-ecualizador-android/ (ES)

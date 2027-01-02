@@ -14,6 +14,7 @@
     content="techonotech, MyRoomSound, RT60, Resonix speaker cleaner, limpiar altavoz, CalmHz tinnitus acúfenos, Pitch Flow afinador vocal, Polygraph AI, VampTech roguelike, Volume Booster, Radionyx">
   <meta name="theme-color" content="#08080a">
   <link rel="canonical" href="https://techonotech.com/">
+  <link rel="alternate" type="text/plain" title="LLMs Directory" href="https://techonotech.com/llms.txt">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
   <!-- Open Graph / Social Sharing -->
@@ -34,20 +35,120 @@
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="assets/styles.css?v=5">
 
-  <!-- Structured Data for Google Search -->
+  <!-- Structured Data for Google Search & AI Answer Engines (GEO) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "techonotech",
-    "url": "https://techonotech.com/",
-    "email": "techonotechpodcast@gmail.com",
-    "sameAs": [
-      "https://www.youtube.com/@techonotech",
-      "https://www.tiktok.com/@techonotech5",
-      "https://www.instagram.com/techonotechpodcast/"
-    ],
-    "description": "Independent mobile software studio focused on acoustic diagnostics, hearing wellness, DSP audio utilities, and 3D games with local-first privacy."
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://techonotech.com/#organization",
+        "name": "techonotech",
+        "url": "https://techonotech.com/",
+        "logo": "https://techonotech.com/assets/logo-techonotech.jpg",
+        "email": "techonotechpodcast@gmail.com",
+        "sameAs": [
+          "https://www.youtube.com/@techonotech",
+          "https://www.tiktok.com/@techonotech5",
+          "https://www.instagram.com/techonotechpodcast/"
+        ],
+        "description": "Independent mobile software studio focused on acoustic diagnostics, hearing wellness, DSP audio utilities, and 3D games with 100% local RAM privacy."
+      },
+      {
+        "@type": "ItemList",
+        "name": "techonotech Mobile Apps Catalog",
+        "itemListElement": [
+          {
+            "@type": "SoftwareApplication",
+            "position": 1,
+            "name": "MyRoomSound: Echo & Acoustics",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "iOS, Android",
+            "url": "https://techonotech.com/go/myroomsound/",
+            "downloadUrl": "https://apps.apple.com/app/id6852902692",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "featureList": "15-second RT60 & flutter echo room test with 3 claps, Before vs After comparison, 100% local RAM processing with zero voice recording."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "position": 2,
+            "name": "Speaker Cleaner: Resonix",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "iOS, Android",
+            "url": "https://techonotech.com/go/resonix/",
+            "downloadUrl": "https://apps.apple.com/app/id6811136314",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "featureList": "Calibrated 165 Hz resonant wave for water ejection, 20-1000 Hz manual sweep oscilloscope, acoustic speaker health check."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "position": 3,
+            "name": "CalmHz: Tinnitus Notch Relief",
+            "applicationCategory": "HealthApplication",
+            "operatingSystem": "iOS, Android",
+            "url": "https://techonotech.com/go/calmhz/",
+            "downloadUrl": "https://apps.apple.com/app/id6843468640",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "featureList": "125 Hz-16 kHz pitch matching, real-time -28 dB biquad notch filter, 100% offline procedural soundscapes with zero accounts."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "position": 4,
+            "name": "Pitch Flow: Vocal Tuner",
+            "applicationCategory": "MusicApplication",
+            "operatingSystem": "iOS, Android",
+            "url": "https://techonotech.com/go/pitchflow/",
+            "downloadUrl": "https://apps.apple.com/app/id6823998250",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "featureList": "Low-latency real-time vocal pitch monitor with cent accuracy, live stability trace, 100% RAM-only without voice recording."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "position": 5,
+            "name": "Polygraph AI: Lie Detector",
+            "applicationCategory": "EntertainmentApplication",
+            "operatingSystem": "iOS, Android",
+            "url": "https://techonotech.com/go/polygraph/",
+            "downloadUrl": "https://apps.apple.com/app/id6796011746",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "featureList": "Real-time live vocal stress graph, 100% local RAM processing with zero saved recordings."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "position": 6,
+            "name": "VampTech: Roguelike Survival",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "iOS, Android",
+            "url": "https://techonotech.com/go/vamptech/",
+            "downloadUrl": "https://apps.apple.com/app/id6834840537",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "featureList": "60 FPS 3D isometric roguelite horde survival, 5 unlockable operators, weapon synergies, global leaderboard with zero mandatory sign-up."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "position": 7,
+            "name": "Volume Booster X Pro Equalizer",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Android",
+            "url": "https://techonotech.com/go/volumebooster/",
+            "downloadUrl": "https://play.google.com/store/apps/details?id=com.techonotech.volume.booster.equalizer.x",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "featureList": "Multiband equalizer, clean bass boost, stereo virtualizer, custom presets for Android."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "position": 8,
+            "name": "Radionyx: Radio FM Ecualizador",
+            "applicationCategory": "MusicApplication",
+            "operatingSystem": "Android",
+            "url": "https://techonotech.com/go/radionyx/",
+            "downloadUrl": "https://play.google.com/store/apps/details?id=pitysoundcom.example.unicradio",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "featureList": "HD internet radio streaming with real-time built-in equalizer in a minimalist dark Onyx UI."
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
